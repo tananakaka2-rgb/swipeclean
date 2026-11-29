@@ -1,4 +1,0 @@
-#Sun Nov 29 09:56:08 BRT 2026
-base.0=F\:\\04 Software & Tools\\delete picture\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes.dex
-renamed.0=classes.dex
-path.0=classes.dex
