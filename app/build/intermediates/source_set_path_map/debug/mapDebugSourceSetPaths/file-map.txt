@@ -1,0 +1,51 @@
+com.swipeclean.app-lifecycle-viewmodel-release-0 C:\Users\Renat\.gradle\caches\8.14.3\transforms\0029a69da9285ed357f201aafd5ef5e2\transformed\lifecycle-viewmodel-release\res
+com.swipeclean.app-activity-ktx-1.10.1-1 C:\Users\Renat\.gradle\caches\8.14.3\transforms\00bd9f79d25581b359f7c7e4b5decfac\transformed\activity-ktx-1.10.1\res
+com.swipeclean.app-coil-base-2.7.0-2 C:\Users\Renat\.gradle\caches\8.14.3\transforms\01f1f46a89ef525e33a586714a68b576\transformed\coil-base-2.7.0\res
+com.swipeclean.app-savedstate-ktx-1.2.1-3 C:\Users\Renat\.gradle\caches\8.14.3\transforms\0ac1edc8a476656587de8315ecff4545\transformed\savedstate-ktx-1.2.1\res
+com.swipeclean.app-ui-geometry-release-4 C:\Users\Renat\.gradle\caches\8.14.3\transforms\1e6ac5a676e8fc319f486713309cccda\transformed\ui-geometry-release\res
+com.swipeclean.app-lifecycle-livedata-core-2.8.7-5 C:\Users\Renat\.gradle\caches\8.14.3\transforms\1faf78d191488c72e0c7f3017f5ad2fa\transformed\lifecycle-livedata-core-2.8.7\res
+com.swipeclean.app-appcompat-resources-1.6.1-6 C:\Users\Renat\.gradle\caches\8.14.3\transforms\1fb3bd3b9dd8f938b0323621f435d095\transformed\appcompat-resources-1.6.1\res
+com.swipeclean.app-savedstate-1.2.1-7 C:\Users\Renat\.gradle\caches\8.14.3\transforms\22300f552095f2ff9a86f66bbdc6453e\transformed\savedstate-1.2.1\res
+com.swipeclean.app-animation-core-release-8 C:\Users\Renat\.gradle\caches\8.14.3\transforms\24465e0b5b50b36661382829beff08ef\transformed\animation-core-release\res
+com.swipeclean.app-lifecycle-runtime-release-9 C:\Users\Renat\.gradle\caches\8.14.3\transforms\266b65d88b6b6440a80e87d84f44d31f\transformed\lifecycle-runtime-release\res
+com.swipeclean.app-emoji2-1.3.0-10 C:\Users\Renat\.gradle\caches\8.14.3\transforms\2d08f9dfbc3b1462164c87a1fee2b081\transformed\emoji2-1.3.0\res
+com.swipeclean.app-ui-util-release-11 C:\Users\Renat\.gradle\caches\8.14.3\transforms\4884c6ad550fc1d9f10c3787fe1de06b\transformed\ui-util-release\res
+com.swipeclean.app-graphics-path-1.0.1-12 C:\Users\Renat\.gradle\caches\8.14.3\transforms\4a60463f9df60db8588118a6eefe0cb9\transformed\graphics-path-1.0.1\res
+com.swipeclean.app-ui-release-13 C:\Users\Renat\.gradle\caches\8.14.3\transforms\4b54ff2de4569b6a21bb597551e7bcc4\transformed\ui-release\res
+com.swipeclean.app-core-ktx-1.15.0-14 C:\Users\Renat\.gradle\caches\8.14.3\transforms\519be12273ff70fa3b92ff59c266a779\transformed\core-ktx-1.15.0\res
+com.swipeclean.app-material-icons-core-release-15 C:\Users\Renat\.gradle\caches\8.14.3\transforms\5435898ce7c5f1121c41d460cc5297b9\transformed\material-icons-core-release\res
+com.swipeclean.app-customview-poolingcontainer-1.0.0-16 C:\Users\Renat\.gradle\caches\8.14.3\transforms\55964e081adb534e9623c334297dcc90\transformed\customview-poolingcontainer-1.0.0\res
+com.swipeclean.app-ui-unit-release-17 C:\Users\Renat\.gradle\caches\8.14.3\transforms\657b559ce0d081687e8807f1592ebdbd\transformed\ui-unit-release\res
+com.swipeclean.app-lifecycle-process-2.8.7-18 C:\Users\Renat\.gradle\caches\8.14.3\transforms\6e43c7d51ec4d9e9539317cd3080cc03\transformed\lifecycle-process-2.8.7\res
+com.swipeclean.app-lifecycle-viewmodel-compose-release-19 C:\Users\Renat\.gradle\caches\8.14.3\transforms\7105c193a4c3ba1279f371d67427508c\transformed\lifecycle-viewmodel-compose-release\res
+com.swipeclean.app-foundation-layout-release-20 C:\Users\Renat\.gradle\caches\8.14.3\transforms\71be7e3f4dd2443e33bfdc1727b38518\transformed\foundation-layout-release\res
+com.swipeclean.app-core-1.15.0-21 C:\Users\Renat\.gradle\caches\8.14.3\transforms\77f7b0fda5b9ab8f1517f502bebbfb16\transformed\core-1.15.0\res
+com.swipeclean.app-material3-release-22 C:\Users\Renat\.gradle\caches\8.14.3\transforms\7cea388ce2453b6fb8f8b257c283d878\transformed\material3-release\res
+com.swipeclean.app-annotation-experimental-1.4.1-23 C:\Users\Renat\.gradle\caches\8.14.3\transforms\875abbf3ef526c3b3a3b08dad976b242\transformed\annotation-experimental-1.4.1\res
+com.swipeclean.app-lifecycle-viewmodel-ktx-2.8.7-24 C:\Users\Renat\.gradle\caches\8.14.3\transforms\8da301e0e894b1d7a83c140b831ee86f\transformed\lifecycle-viewmodel-ktx-2.8.7\res
+com.swipeclean.app-lifecycle-runtime-ktx-release-25 C:\Users\Renat\.gradle\caches\8.14.3\transforms\95ebb21652183dc9fb64cb5c56200e5e\transformed\lifecycle-runtime-ktx-release\res
+com.swipeclean.app-animation-release-26 C:\Users\Renat\.gradle\caches\8.14.3\transforms\9b159ee3a0046300152442e140a5012b\transformed\animation-release\res
+com.swipeclean.app-core-runtime-2.2.0-27 C:\Users\Renat\.gradle\caches\8.14.3\transforms\a36d9038c1c2cbb0378220e3eb51922d\transformed\core-runtime-2.2.0\res
+com.swipeclean.app-activity-1.10.1-28 C:\Users\Renat\.gradle\caches\8.14.3\transforms\a657275210bbf2e6b3eb8f2b954ebbfa\transformed\activity-1.10.1\res
+com.swipeclean.app-ui-graphics-release-29 C:\Users\Renat\.gradle\caches\8.14.3\transforms\a8ecab530b89687b8032e1b90ebd850c\transformed\ui-graphics-release\res
+com.swipeclean.app-profileinstaller-1.4.0-30 C:\Users\Renat\.gradle\caches\8.14.3\transforms\ad1a538e4cc0a5e312976cab2560b701\transformed\profileinstaller-1.4.0\res
+com.swipeclean.app-runtime-release-31 C:\Users\Renat\.gradle\caches\8.14.3\transforms\b08e256b3fefa00c4563f7c561a19529\transformed\runtime-release\res
+com.swipeclean.app-foundation-release-32 C:\Users\Renat\.gradle\caches\8.14.3\transforms\b40c7519e4f767d3277b7a81c6c8f289\transformed\foundation-release\res
+com.swipeclean.app-activity-compose-1.10.1-33 C:\Users\Renat\.gradle\caches\8.14.3\transforms\be36c0a38c0f822892396400740dde6c\transformed\activity-compose-1.10.1\res
+com.swipeclean.app-core-viewtree-1.0.0-34 C:\Users\Renat\.gradle\caches\8.14.3\transforms\bea26c7e8056f03efcecd3b9675997b3\transformed\core-viewtree-1.0.0\res
+com.swipeclean.app-lifecycle-runtime-compose-release-35 C:\Users\Renat\.gradle\caches\8.14.3\transforms\bed7e928dbe5714a35e1635bf9b6393a\transformed\lifecycle-runtime-compose-release\res
+com.swipeclean.app-startup-runtime-1.1.1-36 C:\Users\Renat\.gradle\caches\8.14.3\transforms\c91b868bd7df86e2109f43ee821fbf2f\transformed\startup-runtime-1.1.1\res
+com.swipeclean.app-ui-tooling-preview-release-37 C:\Users\Renat\.gradle\caches\8.14.3\transforms\d5b7c25329652044e78520be3d9c4b2e\transformed\ui-tooling-preview-release\res
+com.swipeclean.app-material-icons-extended-release-38 C:\Users\Renat\.gradle\caches\8.14.3\transforms\dbe6030f3843238596be6be14a157c1a\transformed\material-icons-extended-release\res
+com.swipeclean.app-material-ripple-release-39 C:\Users\Renat\.gradle\caches\8.14.3\transforms\ddbcc5e7ad652354debc69b1889e9b7a\transformed\material-ripple-release\res
+com.swipeclean.app-runtime-saveable-release-40 C:\Users\Renat\.gradle\caches\8.14.3\transforms\e36122b30376d45ad39bb12eebd61fc6\transformed\runtime-saveable-release\res
+com.swipeclean.app-lifecycle-viewmodel-savedstate-2.8.7-41 C:\Users\Renat\.gradle\caches\8.14.3\transforms\e684ad735c16839938a192d7c2c3e448\transformed\lifecycle-viewmodel-savedstate-2.8.7\res
+com.swipeclean.app-tracing-1.2.0-42 C:\Users\Renat\.gradle\caches\8.14.3\transforms\f2a2b0eed1dd7bfb224c75e3abaaf80e\transformed\tracing-1.2.0\res
+com.swipeclean.app-ui-text-release-43 C:\Users\Renat\.gradle\caches\8.14.3\transforms\fa6bd440d1ff495daf612b415db5fd32\transformed\ui-text-release\res
+com.swipeclean.app-pngs-44 F:\04 Software & Tools\delete picture\app\build\generated\res\pngs\debug
+com.swipeclean.app-resValues-45 F:\04 Software & Tools\delete picture\app\build\generated\res\resValues\debug
+com.swipeclean.app-packageDebugResources-46 F:\04 Software & Tools\delete picture\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.swipeclean.app-packageDebugResources-47 F:\04 Software & Tools\delete picture\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.swipeclean.app-debug-48 F:\04 Software & Tools\delete picture\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.swipeclean.app-debug-49 F:\04 Software & Tools\delete picture\app\src\debug\res
+com.swipeclean.app-main-50 F:\04 Software & Tools\delete picture\app\src\main\res

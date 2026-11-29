@@ -1,0 +1,59 @@
+package com.swipeclean.app.model
+
+import android.net.Uri
+import java.util.Locale
+
+enum class PhotoSource(val label: String) {
+    ALL("All"),
+    WHATSAPP("WhatsApp"),
+    TELEGRAM("Telegram"),
+    GALLERY("Gallery")
+}
+
+enum class SortOrder(val label: String) {
+    NEWEST("Newest First"),
+    OLDEST("Oldest First"),
+    LARGEST("Largest First"),
+    SHUFFLE("Shuffle")
+}
+
+data class PhotoItem(
+    val id: Long,
+    val uri: Uri,
+    val filePath: String?,
+    val displayName: String,
+    val bucketName: String,
+    val relativePath: String,
+    val dateAddedSec: Long,
+    val sizeBytes: Long,
+    val width: Int,
+    val height: Int,
+    val mimeType: String,
+    val source: PhotoSource,
+    val isMediaStore: Boolean
+) {
+    val stableKey: String
+        get() = uri.toString()
+
+    val formattedSize: String
+        get() = formatBytes(sizeBytes)
+}
+
+fun detectPhotoSource(relativePath: String, filePath: String?, bucketName: String): PhotoSource {
+    val combined = "$relativePath ${filePath.orEmpty()} $bucketName".lowercase(Locale.ROOT)
+    return when {
+        combined.contains("whatsapp") -> PhotoSource.WHATSAPP
+        combined.contains("telegram") -> PhotoSource.TELEGRAM
+        else -> PhotoSource.GALLERY
+    }
+}
+
+fun formatBytes(bytes: Long): String {
+    if (bytes <= 0L) return "0 B"
+    val kb = bytes / 1024.0
+    if (kb < 1024.0) return String.format(Locale.US, "%.0f KB", kb)
+    val mb = kb / 1024.0
+    if (mb < 1024.0) return String.format(Locale.US, "%.1f MB", mb)
+    val gb = mb / 1024.0
+    return String.format(Locale.US, "%.2f GB", gb)
+}

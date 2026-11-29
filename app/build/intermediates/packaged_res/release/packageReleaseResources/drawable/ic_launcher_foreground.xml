@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Back stacked photo card -->
+    <path
+        android:fillColor="#FF334155"
+        android:pathData="M34,30 L70,26 C73.3,25.6 76.2,28 76.6,31.3 L81,69 C81.4,72.3 79,75.2 75.7,75.6 L39.7,79.6 C36.4,80 33.5,77.6 33.1,74.3 L28.7,36.6 C28.3,33.3 30.7,30.4 34,30 Z" />
+    <!-- Front tilted photo card -->
+    <path
+        android:fillColor="#FFF8FAFC"
+        android:pathData="M31,26 L68,26 C71.3,26 74,28.7 74,32 L74,72 C74,75.3 71.3,78 68,78 L31,78 C27.7,78 25,75.3 25,72 L25,32 C25,28.7 27.7,26 31,26 Z" />
+    <!-- Inner photo frame -->
+    <path
+        android:fillColor="#FF0F172A"
+        android:pathData="M31,32 L68,32 L68,62 L31,62 Z" />
+    <!-- Mountain silhouette inside photo -->
+    <path
+        android:fillColor="#FF38BDF8"
+        android:pathData="M31,62 L44,44 L54,56 L60,48 L68,62 Z" />
+    <!-- Sun circle -->
+    <path
+        android:fillColor="#FFFACC15"
+        android:pathData="M59,40 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <!-- Red delete badge left -->
+    <path
+        android:fillColor="#FFF43F5E"
+        android:pathData="M29,72 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M25,68 L33,76 M33,68 L25,76" />
+    <!-- Green keep badge right -->
+    <path
+        android:fillColor="#FF22C55E"
+        android:pathData="M73,72 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M68,72 L71.5,75.5 L78.5,68.5" />
+</vector>
