@@ -100,7 +100,7 @@ fun SwipeCardDeck(
     val swipeThresholdPx = screenWidthPx * 0.28f
     val dismissTargetPx = screenWidthPx * 1.45f
 
-    // Preload next 3 photos so card transitions are instant
+    // Preload next 3 photos/video thumbnails so transitions are instant
     LaunchedEffect(photos.take(4).map { it.stableKey }) {
         photos.drop(1).take(3).forEach { nextPhoto ->
             val request = ImageRequest.Builder(context)
@@ -285,8 +285,6 @@ private fun PhotoSwipeCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 10.dp)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            // Photo image (fit center over a dark canvas so no important edges are cut off,
-            // or crop fill cleanly — let's use blurred dark backdrop + full image visible!)
             AsyncImage(
                 model = remember(photo.stableKey) {
                     ImageRequest.Builder(context)
@@ -317,6 +315,29 @@ private fun PhotoSwipeCard(
                 modifier = Modifier.fillMaxSize()
             )
 
+            // Center Play Icon if it's a video
+            if (photo.isVideo) {
+                Surface(
+                    shape = CircleShape,
+                    color = Color.Black.copy(alpha = 0.55f),
+                    border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.5f)),
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .size(64.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = AppIcons.Play,
+                            contentDescription = "Play Video",
+                            tint = Color.White,
+                            modifier = Modifier
+                                .size(28.dp)
+                                .padding(start = 3.dp)
+                        )
+                    }
+                }
+            }
+
             // Directional color tint overlay while dragging
             if (keepAlpha > 0.02f) {
                 Box(
@@ -332,7 +353,7 @@ private fun PhotoSwipeCard(
                 )
             }
 
-            // Top gradient scrim for source badge readability
+            // Top gradient scrim
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -345,7 +366,7 @@ private fun PhotoSwipeCard(
                     )
             )
 
-            // Top row: Source badge + Zoom hint
+            // Top row: Source badge + Video Duration + Zoom hint
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -354,7 +375,36 @@ private fun PhotoSwipeCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                SourceBadge(source = photo.source, bucketName = photo.bucketName)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SourceBadge(source = photo.source, bucketName = photo.bucketName)
+                    if (photo.isVideo) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = Color.Black.copy(alpha = 0.65f),
+                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.25f))
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = AppIcons.Play,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(11.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = photo.formattedDuration,
+                                    color = Color.White,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                }
 
                 Surface(
                     shape = CircleShape,
@@ -362,8 +412,8 @@ private fun PhotoSwipeCard(
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.14f))
                 ) {
                     Icon(
-                        imageVector = AppIcons.ZoomIn,
-                        contentDescription = "Inspect full screen",
+                        imageVector = if (photo.isVideo) AppIcons.Play else AppIcons.ZoomIn,
+                        contentDescription = if (photo.isVideo) "Play video" else "Inspect full screen",
                         tint = Color.White.copy(alpha = 0.85f),
                         modifier = Modifier
                             .padding(8.dp)
@@ -435,8 +485,9 @@ private fun PhotoSwipeCard(
                         val dims = if (photo.width > 0 && photo.height > 0) {
                             " • ${photo.width}×${photo.height}"
                         } else ""
+                        val durationText = if (photo.isVideo) " • ${photo.formattedDuration}" else ""
                         Text(
-                            text = "$dateText$dims",
+                            text = "$dateText$dims$durationText",
                             color = TextSecondary,
                             fontSize = 12.sp,
                             maxLines = 1,

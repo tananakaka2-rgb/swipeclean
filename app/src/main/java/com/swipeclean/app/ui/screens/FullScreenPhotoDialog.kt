@@ -1,5 +1,7 @@
 package com.swipeclean.app.ui.screens
 
+import android.widget.MediaController
+import android.widget.VideoView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -13,7 +15,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
@@ -38,12 +42,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.ImageLoader
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.swipeclean.app.model.PhotoItem
+import com.swipeclean.app.ui.components.AppIcons
 import com.swipeclean.app.ui.components.SourceBadge
 import com.swipeclean.app.ui.components.formatPhotoDate
 import com.swipeclean.app.ui.theme.TextPrimary
@@ -68,36 +74,54 @@ fun FullScreenPhotoDialog(
                 .fillMaxSize()
                 .background(Color.Black)
         ) {
-            AsyncImage(
-                model = ImageRequest.Builder(context)
-                    .data(photo.uri)
-                    .build(),
-                imageLoader = imageLoader,
-                contentDescription = photo.displayName,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        scaleX = scale
-                        scaleY = scale
-                        translationX = offset.x
-                        translationY = offset.y
-                    }
-                    .pointerInput(photo.stableKey) {
-                        detectTransformGestures { _, pan, zoom, _ ->
-                            val newScale = (scale * zoom).coerceIn(1f, 5f)
-                            scale = newScale
-                            offset = if (newScale > 1f) {
-                                Offset(
-                                    x = (offset.x + pan.x).coerceIn(-1200f, 1200f),
-                                    y = (offset.y + pan.y).coerceIn(-1200f, 1200f)
-                                )
-                            } else {
-                                Offset.Zero
+            if (photo.isVideo) {
+                AndroidView(
+                    factory = { ctx ->
+                        VideoView(ctx).apply {
+                            val controller = MediaController(ctx)
+                            controller.setAnchorView(this)
+                            setMediaController(controller)
+                            setVideoURI(photo.uri)
+                            setOnPreparedListener { mp ->
+                                mp.isLooping = true
+                                start()
                             }
                         }
-                    }
-            )
+                    },
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else {
+                AsyncImage(
+                    model = ImageRequest.Builder(context)
+                        .data(photo.uri)
+                        .build(),
+                    imageLoader = imageLoader,
+                    contentDescription = photo.displayName,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            scaleX = scale
+                            scaleY = scale
+                            translationX = offset.x
+                            translationY = offset.y
+                        }
+                        .pointerInput(photo.stableKey) {
+                            detectTransformGestures { _, pan, zoom, _ ->
+                                val newScale = (scale * zoom).coerceIn(1f, 5f)
+                                scale = newScale
+                                offset = if (newScale > 1f) {
+                                    Offset(
+                                        x = (offset.x + pan.x).coerceIn(-1200f, 1200f),
+                                        y = (offset.y + pan.y).coerceIn(-1200f, 1200f)
+                                    )
+                                } else {
+                                    Offset.Zero
+                                }
+                            }
+                        }
+                )
+            }
 
             // Top bar
             Row(
@@ -109,7 +133,35 @@ fun FullScreenPhotoDialog(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                SourceBadge(source = photo.source, bucketName = photo.bucketName)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SourceBadge(source = photo.source, bucketName = photo.bucketName)
+                    if (photo.isVideo) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = Color.Black.copy(alpha = 0.65f)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = AppIcons.Play,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(12.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = photo.formattedDuration,
+                                    color = Color.White,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                }
 
                 Surface(
                     shape = CircleShape,
@@ -143,8 +195,9 @@ fun FullScreenPhotoDialog(
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(modifier = Modifier.height(4.dp))
+                val videoMeta = if (photo.isVideo) " • ${photo.formattedDuration}" else ""
                 Text(
-                    text = "${formatPhotoDate(photo.dateAddedSec)} • ${photo.formattedSize}",
+                    text = "${formatPhotoDate(photo.dateAddedSec)} • ${photo.formattedSize}$videoMeta",
                     color = TextSecondary,
                     fontSize = 12.sp
                 )

@@ -1,7 +1,6 @@
 package com.swipeclean.app.ui.components
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -60,6 +59,39 @@ object AppIcons {
                 lineTo(19f, 18f)
                 horizontalLineTo(5f)
                 lineTo(8.5f, 13.5f)
+                close()
+            }
+        }
+    }
+
+    val Video: ImageVector by lazy {
+        icon("Video") {
+            path(fill = SolidColor(Color.Black)) {
+                moveTo(17f, 10.5f)
+                verticalLineTo(7f)
+                curveTo(17f, 6.45f, 16.55f, 6f, 16f, 6f)
+                horizontalLineTo(4f)
+                curveTo(3.45f, 6f, 3f, 6.45f, 3f, 7f)
+                verticalLineTo(17f)
+                curveTo(3f, 17.55f, 3.45f, 18f, 4f, 18f)
+                horizontalLineTo(16f)
+                curveTo(16.55f, 18f, 17f, 17.55f, 17f, 17f)
+                verticalLineTo(13.5f)
+                lineTo(21f, 17.5f)
+                verticalLineTo(6.5f)
+                lineTo(17f, 10.5f)
+                close()
+            }
+        }
+    }
+
+    val Play: ImageVector by lazy {
+        icon("Play") {
+            path(fill = SolidColor(Color.Black)) {
+                moveTo(8f, 5f)
+                verticalLineTo(19f)
+                lineTo(19f, 12f)
+                lineTo(8f, 5f)
                 close()
             }
         }

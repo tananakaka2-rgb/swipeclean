@@ -22,11 +22,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import coil.ImageLoader
 import coil.decode.GifDecoder
 import coil.decode.ImageDecoderDecoder
+import coil.decode.VideoFrameDecoder
 import com.swipeclean.app.ui.screens.MainScreen
 import com.swipeclean.app.ui.theme.SwipeCleanTheme
 import com.swipeclean.app.viewmodel.DeleteEvent
@@ -84,6 +84,7 @@ class MainActivity : ComponentActivity() {
                         } else {
                             add(GifDecoder.Factory())
                         }
+                        add(VideoFrameDecoder.Factory())
                     }
                     .crossfade(true)
                     .build()
@@ -113,6 +114,7 @@ class MainActivity : ComponentActivity() {
                     imageLoader = imageLoader,
                     onRequestMediaPermission = { requestMediaPermissions() },
                     onRequestAllFilesAccess = { openAllFilesAccessSettings() },
+                    onSelectMediaType = viewModel::selectMediaType,
                     onSelectSource = viewModel::selectSource,
                     onSelectSortOrder = viewModel::selectSortOrder,
                     onSwipeLeft = viewModel::swipeLeftDelete,
@@ -142,9 +144,13 @@ class MainActivity : ComponentActivity() {
 
     private fun checkMediaPermission(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val full = ContextCompat.checkSelfPermission(
+            val img = ContextCompat.checkSelfPermission(
                 this,
                 Manifest.permission.READ_MEDIA_IMAGES
+            ) == PackageManager.PERMISSION_GRANTED
+            val vid = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_MEDIA_VIDEO
             ) == PackageManager.PERMISSION_GRANTED
             val partial = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 ContextCompat.checkSelfPermission(
@@ -152,7 +158,7 @@ class MainActivity : ComponentActivity() {
                     Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
                 ) == PackageManager.PERMISSION_GRANTED
             } else false
-            full || partial
+            (img && vid) || partial
         } else {
             ContextCompat.checkSelfPermission(
                 this,
@@ -163,7 +169,10 @@ class MainActivity : ComponentActivity() {
 
     private fun requestMediaPermissions() {
         val perms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            arrayOf(Manifest.permission.READ_MEDIA_IMAGES)
+            arrayOf(
+                Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.READ_MEDIA_VIDEO
+            )
         } else {
             arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
         }

@@ -2,6 +2,7 @@ package com.swipeclean.app.data
 
 import android.content.ContentUris
 import android.content.Context
+import android.media.MediaMetadataRetriever
 import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
@@ -51,11 +52,27 @@ class KeptPhotoStore(context: Context) {
 
 class PhotoRepository(private val context: Context) {
 
-    suspend fun loadAllPhotos(): List<PhotoItem> = withContext(Dispatchers.IO) {
+    suspend fun loadAllMedia(): List<PhotoItem> = withContext(Dispatchers.IO) {
         val result = mutableListOf<PhotoItem>()
         val seenPaths = HashSet<String>()
 
-        // 1. Primary source: Android MediaStore (Gallery, Camera, Screenshots, Pictures, WhatsApp, Telegram)
+        // 1. MediaStore Images
+        loadMediaStoreImages(result, seenPaths)
+
+        // 2. MediaStore Videos
+        loadMediaStoreVideos(result, seenPaths)
+
+        // 3. Fallback folder scan for WhatsApp & Telegram images (.nomedia, Sent, etc.)
+        loadFallbackImages(result, seenPaths)
+
+        // 4. Fallback folder scan for WhatsApp & Telegram videos
+        loadFallbackVideos(result, seenPaths)
+
+        result.sortByDescending { it.dateAddedSec }
+        result
+    }
+
+    private fun loadMediaStoreImages(result: MutableList<PhotoItem>, seenPaths: MutableSet<String>) {
         val collection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
         } else {
@@ -120,13 +137,11 @@ class PhotoRepository(private val context: Context) {
                     val filePath = if (dataCol >= 0) cursor.getString(dataCol) else null
                     val relativePath = if (relCol >= 0) cursor.getString(relCol) ?: "" else ""
 
-                    // Skip hidden thumbnail caches or sticker packs
                     val lowerPath = "${relativePath} ${filePath.orEmpty()}".lowercase(Locale.ROOT)
                     if (lowerPath.contains("/.thumbnails") || lowerPath.contains("whatsapp stickers")) {
                         continue
                     }
 
-                    // Verify file still exists if path is known
                     if (!filePath.isNullOrBlank()) {
                         seenPaths.add(filePath.lowercase(Locale.ROOT))
                     }
@@ -151,17 +166,121 @@ class PhotoRepository(private val context: Context) {
                             height = height,
                             mimeType = mimeType,
                             source = source,
-                            isMediaStore = true
+                            isMediaStore = true,
+                            isVideo = false,
+                            durationMs = 0L
                         )
                     )
                 }
             }
         } catch (_: SecurityException) {
-            // Permission not granted yet
+        }
+    }
+
+    private fun loadMediaStoreVideos(result: MutableList<PhotoItem>, seenPaths: MutableSet<String>) {
+        val collection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
+        } else {
+            MediaStore.Video.Media.EXTERNAL_CONTENT_URI
         }
 
-        // 2. Fallback scan for WhatsApp & Telegram folders that may contain .nomedia
-        // (e.g., WhatsApp Sent or Telegram Images under Android/media)
+        val projection = buildList {
+            add(MediaStore.Video.Media._ID)
+            add(MediaStore.Video.Media.DISPLAY_NAME)
+            add(MediaStore.Video.Media.BUCKET_DISPLAY_NAME)
+            add(MediaStore.Video.Media.DATE_ADDED)
+            add(MediaStore.Video.Media.SIZE)
+            add(MediaStore.Video.Media.WIDTH)
+            add(MediaStore.Video.Media.HEIGHT)
+            add(MediaStore.Video.Media.MIME_TYPE)
+            add(MediaStore.Video.Media.DURATION)
+            @Suppress("DEPRECATION")
+            add(MediaStore.Video.Media.DATA)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                add(MediaStore.Video.Media.RELATIVE_PATH)
+            }
+        }.toTypedArray()
+
+        val selection = buildString {
+            append("${MediaStore.Video.Media.SIZE} > 0")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                append(" AND ${MediaStore.MediaColumns.IS_TRASHED} = 0")
+                append(" AND ${MediaStore.MediaColumns.IS_PENDING} = 0")
+            }
+        }
+
+        try {
+            context.contentResolver.query(
+                collection,
+                projection,
+                selection,
+                null,
+                "${MediaStore.Video.Media.DATE_ADDED} DESC"
+            )?.use { cursor ->
+                val idCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID)
+                val nameCol = cursor.getColumnIndex(MediaStore.Video.Media.DISPLAY_NAME)
+                val bucketCol = cursor.getColumnIndex(MediaStore.Video.Media.BUCKET_DISPLAY_NAME)
+                val dateCol = cursor.getColumnIndex(MediaStore.Video.Media.DATE_ADDED)
+                val sizeCol = cursor.getColumnIndex(MediaStore.Video.Media.SIZE)
+                val widthCol = cursor.getColumnIndex(MediaStore.Video.Media.WIDTH)
+                val heightCol = cursor.getColumnIndex(MediaStore.Video.Media.HEIGHT)
+                val mimeCol = cursor.getColumnIndex(MediaStore.Video.Media.MIME_TYPE)
+                val durationCol = cursor.getColumnIndex(MediaStore.Video.Media.DURATION)
+                @Suppress("DEPRECATION")
+                val dataCol = cursor.getColumnIndex(MediaStore.Video.Media.DATA)
+                val relCol = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    cursor.getColumnIndex(MediaStore.Video.Media.RELATIVE_PATH)
+                } else -1
+
+                while (cursor.moveToNext()) {
+                    val id = cursor.getLong(idCol)
+                    val displayName = if (nameCol >= 0) cursor.getString(nameCol) ?: "Video" else "Video"
+                    val bucketName = if (bucketCol >= 0) cursor.getString(bucketCol) ?: "Videos" else "Videos"
+                    val dateAdded = if (dateCol >= 0) cursor.getLong(dateCol) else 0L
+                    val size = if (sizeCol >= 0) cursor.getLong(sizeCol) else 0L
+                    val width = if (widthCol >= 0) cursor.getInt(widthCol) else 0
+                    val height = if (heightCol >= 0) cursor.getInt(heightCol) else 0
+                    val mimeType = if (mimeCol >= 0) cursor.getString(mimeCol) ?: "video/*" else "video/*"
+                    val duration = if (durationCol >= 0) cursor.getLong(durationCol) else 0L
+                    val filePath = if (dataCol >= 0) cursor.getString(dataCol) else null
+                    val relativePath = if (relCol >= 0) cursor.getString(relCol) ?: "" else ""
+
+                    if (!filePath.isNullOrBlank()) {
+                        seenPaths.add(filePath.lowercase(Locale.ROOT))
+                    }
+
+                    val uri = ContentUris.withAppendedId(
+                        MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
+                        id
+                    )
+                    val source = detectPhotoSource(relativePath, filePath, bucketName)
+
+                    result.add(
+                        PhotoItem(
+                            id = id,
+                            uri = uri,
+                            filePath = filePath,
+                            displayName = displayName,
+                            bucketName = bucketName,
+                            relativePath = relativePath,
+                            dateAddedSec = dateAdded,
+                            sizeBytes = size,
+                            width = width,
+                            height = height,
+                            mimeType = mimeType,
+                            source = source,
+                            isMediaStore = true,
+                            isVideo = true,
+                            durationMs = duration
+                        )
+                    )
+                }
+            }
+        } catch (_: SecurityException) {
+        }
+    }
+
+    private fun loadFallbackImages(result: MutableList<PhotoItem>, seenPaths: MutableSet<String>) {
         val extRoot = Environment.getExternalStorageDirectory()
         val extraDirs = listOf(
             File(extRoot, "Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images"),
@@ -209,14 +328,80 @@ class PhotoRepository(private val context: Context) {
                         height = 0,
                         mimeType = "image/$ext",
                         source = source,
-                        isMediaStore = false
+                        isMediaStore = false,
+                        isVideo = false,
+                        durationMs = 0L
                     )
                 )
             }
         }
+    }
 
-        result.sortByDescending { it.dateAddedSec }
-        result
+    private fun loadFallbackVideos(result: MutableList<PhotoItem>, seenPaths: MutableSet<String>) {
+        val extRoot = Environment.getExternalStorageDirectory()
+        val extraDirs = listOf(
+            File(extRoot, "Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video"),
+            File(extRoot, "Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Sent"),
+            File(extRoot, "WhatsApp/Media/WhatsApp Video"),
+            File(extRoot, "Android/media/org.telegram.messenger/Telegram/Telegram Video"),
+            File(extRoot, "Telegram/Telegram Video"),
+            File(extRoot, "Movies/Telegram"),
+            File(extRoot, "Movies/WhatsApp")
+        )
+
+        val videoExtensions = setOf("mp4", "mkv", "webm", "avi", "3gp", "mov", "m4v")
+
+        for (dir in extraDirs) {
+            if (!dir.exists() || !dir.isDirectory || !dir.canRead()) continue
+            val files = dir.listFiles() ?: continue
+            for (file in files) {
+                if (!file.isFile || file.length() <= 0L) continue
+                val ext = file.extension.lowercase(Locale.ROOT)
+                if (ext !in videoExtensions) continue
+
+                val normPath = file.absolutePath.lowercase(Locale.ROOT)
+                if (normPath in seenPaths) continue
+                seenPaths.add(normPath)
+
+                val relative = file.parentFile?.absolutePath
+                    ?.removePrefix(extRoot.absolutePath)
+                    ?.trimStart('/')
+                    ?: dir.name
+                val bucket = dir.name
+                val source = detectPhotoSource(relative, file.absolutePath, bucket)
+                val syntheticId = -kotlin.math.abs(file.absolutePath.hashCode().toLong()) - 1000000L
+
+                var durationMs = 0L
+                try {
+                    val retriever = MediaMetadataRetriever()
+                    retriever.setDataSource(file.absolutePath)
+                    val durStr = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                    durationMs = durStr?.toLongOrNull() ?: 0L
+                    retriever.release()
+                } catch (_: Exception) {
+                }
+
+                result.add(
+                    PhotoItem(
+                        id = syntheticId,
+                        uri = Uri.fromFile(file),
+                        filePath = file.absolutePath,
+                        displayName = file.name,
+                        bucketName = bucket,
+                        relativePath = relative,
+                        dateAddedSec = file.lastModified() / 1000L,
+                        sizeBytes = file.length(),
+                        width = 0,
+                        height = 0,
+                        mimeType = "video/$ext",
+                        source = source,
+                        isMediaStore = false,
+                        isVideo = true,
+                        durationMs = durationMs
+                    )
+                )
+            }
+        }
     }
 
     fun hasAllFilesAccess(): Boolean {
@@ -245,7 +430,6 @@ class PhotoRepository(private val context: Context) {
                             try {
                                 context.contentResolver.delete(photo.uri, null, null)
                             } catch (_: Exception) {
-                                // MediaScanner will clean stale entry below
                             }
                         }
                         pathsToRescan.add(photo.filePath)

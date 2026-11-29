@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.swipeclean.app.data.KeptPhotoStore
 import com.swipeclean.app.data.PhotoRepository
+import com.swipeclean.app.model.MediaFilterType
 import com.swipeclean.app.model.PhotoItem
 import com.swipeclean.app.model.PhotoSource
 import com.swipeclean.app.model.SortOrder
@@ -40,6 +41,7 @@ data class SwipeCleanUiState(
     val keptKeys: Set<String> = emptySet(),
     val trashQueue: List<PhotoItem> = emptyList(),
     val undoStack: List<SwipeHistoryEntry> = emptyList(),
+    val selectedMediaType: MediaFilterType = MediaFilterType.PHOTOS,
     val selectedSource: PhotoSource = PhotoSource.ALL,
     val sortOrder: SortOrder = SortOrder.NEWEST,
     val shuffleSeed: Long = 1L,
@@ -55,15 +57,27 @@ data class SwipeCleanUiState(
     val trashTotalBytes: Long
         get() = trashQueue.sumOf { it.sizeBytes }
 
-    val unreviewedPhotos: List<PhotoItem>
+    val allUnreviewed: List<PhotoItem>
         get() {
             val tKeys = trashKeys
             return allPhotos.filter { it.stableKey !in keptKeys && it.stableKey !in tKeys }
         }
 
+    val unreviewedPhotosCount: Int
+        get() = allUnreviewed.count { !it.isVideo }
+
+    val unreviewedVideosCount: Int
+        get() = allUnreviewed.count { it.isVideo }
+
+    val currentMediaTypeItems: List<PhotoItem>
+        get() {
+            val isVid = selectedMediaType == MediaFilterType.VIDEOS
+            return allUnreviewed.filter { it.isVideo == isVid }
+        }
+
     val countsBySource: Map<PhotoSource, Int>
         get() {
-            val remaining = unreviewedPhotos
+            val remaining = currentMediaTypeItems
             return mapOf(
                 PhotoSource.ALL to remaining.size,
                 PhotoSource.WHATSAPP to remaining.count { it.source == PhotoSource.WHATSAPP },
@@ -74,7 +88,7 @@ data class SwipeCleanUiState(
 
     val currentDeck: List<PhotoItem>
         get() {
-            val filtered = unreviewedPhotos.filter {
+            val filtered = currentMediaTypeItems.filter {
                 selectedSource == PhotoSource.ALL || it.source == selectedSource
             }
             return when (sortOrder) {
@@ -109,18 +123,21 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
         val allFiles = repository.hasAllFilesAccess()
         _uiState.update { it.copy(hasAllFilesAccess = allFiles, isLoading = true) }
         viewModelScope.launch {
-            val photos = repository.loadAllPhotos()
-            val validKeys = photos.mapTo(HashSet()) { it.stableKey }
-            // Keep only existing photos in trash queue
+            val media = repository.loadAllMedia()
+            val validKeys = media.mapTo(HashSet()) { it.stableKey }
             _uiState.update { state ->
                 state.copy(
                     isLoading = false,
-                    allPhotos = photos,
+                    allPhotos = media,
                     trashQueue = state.trashQueue.filter { it.stableKey in validKeys },
                     hasAllFilesAccess = repository.hasAllFilesAccess()
                 )
             }
         }
+    }
+
+    fun selectMediaType(type: MediaFilterType) {
+        _uiState.update { it.copy(selectedMediaType = type) }
     }
 
     fun selectSource(source: PhotoSource) {
@@ -156,7 +173,6 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
                 if (res.deleted.isNotEmpty()) {
                     applyDeletedPhotos(res.deleted, showMessage = false)
                 } else {
-                    // Fallback to trash queue if direct delete didn't remove it
                     queueForTrash(photo)
                 }
             }
@@ -217,7 +233,7 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
             state.copy(
                 trashQueue = emptyList(),
                 undoStack = state.undoStack.filterNot { it.decision == SwipeDecision.TRASHED },
-                snackbarMessage = "Restored all photos from Trash"
+                snackbarMessage = "Restored all items from Trash"
             )
         }
     }
@@ -269,7 +285,7 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
                 totalFreedBytesSession = state.totalFreedBytesSession + freedBytes,
                 totalDeletedCountSession = state.totalDeletedCountSession + deleted.size,
                 snackbarMessage = if (showMessage) {
-                    val noun = if (deleted.size == 1) "photo" else "photos"
+                    val noun = if (deleted.size == 1) "item" else "items"
                     "Deleted ${deleted.size} $noun • Freed ${formatBytes(freedBytes)}"
                 } else state.snackbarMessage
             )
@@ -297,7 +313,7 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
             it.copy(
                 keptKeys = emptySet(),
                 undoStack = emptyList(),
-                snackbarMessage = "Reviewed history cleared — all photos are back in the deck"
+                snackbarMessage = "Reviewed history cleared — all items are back in the deck"
             )
         }
     }

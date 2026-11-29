@@ -66,6 +66,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.ImageLoader
+import com.swipeclean.app.model.MediaFilterType
 import com.swipeclean.app.model.PhotoItem
 import com.swipeclean.app.model.PhotoSource
 import com.swipeclean.app.model.SortOrder
@@ -94,6 +95,7 @@ fun MainScreen(
     imageLoader: ImageLoader,
     onRequestMediaPermission: () -> Unit,
     onRequestAllFilesAccess: () -> Unit,
+    onSelectMediaType: (MediaFilterType) -> Unit,
     onSelectSource: (PhotoSource) -> Unit,
     onSelectSortOrder: (SortOrder) -> Unit,
     onSwipeLeft: (PhotoItem) -> Unit,
@@ -175,7 +177,15 @@ fun MainScreen(
                     }
                 )
 
-                // Source Filter Pills (All / WhatsApp / Telegram / Gallery)
+                // Primary Mode Toggle: Photos vs Videos (Never mixed!)
+                MediaTypeSegmentedToggle(
+                    selectedType = state.selectedMediaType,
+                    photosCount = state.unreviewedPhotosCount,
+                    videosCount = state.unreviewedVideosCount,
+                    onSelectType = onSelectMediaType
+                )
+
+                // Source Filter Row (All / WhatsApp / Telegram / Gallery) within selected mode
                 SourceFilterRow(
                     selectedSource = state.selectedSource,
                     counts = state.countsBySource,
@@ -196,7 +206,7 @@ fun MainScreen(
                                 CircularProgressIndicator(color = KeepGreen)
                                 Spacer(modifier = Modifier.height(14.dp))
                                 Text(
-                                    text = "Scanning WhatsApp, Telegram & Gallery...",
+                                    text = "Scanning Photos & Videos...",
                                     color = TextSecondary,
                                     fontSize = 14.sp
                                 )
@@ -205,11 +215,26 @@ fun MainScreen(
 
                         deck.isEmpty() -> {
                             EmptyDeckView(
+                                selectedMediaType = state.selectedMediaType,
                                 selectedSource = state.selectedSource,
+                                otherTypeCount = if (state.selectedMediaType == MediaFilterType.PHOTOS) {
+                                    state.unreviewedVideosCount
+                                } else {
+                                    state.unreviewedPhotosCount
+                                },
                                 trashCount = state.trashQueue.size,
                                 keptCount = state.keptKeys.size,
                                 onOpenTrash = { showTrashSheet = true },
                                 onSwitchToAll = { onSelectSource(PhotoSource.ALL) },
+                                onSwitchMediaType = {
+                                    onSelectMediaType(
+                                        if (state.selectedMediaType == MediaFilterType.PHOTOS) {
+                                            MediaFilterType.VIDEOS
+                                        } else {
+                                            MediaFilterType.PHOTOS
+                                        }
+                                    )
+                                },
                                 onResetHistory = onResetKeptHistory
                             )
                         }
@@ -261,6 +286,121 @@ fun MainScreen(
             imageLoader = imageLoader,
             onDismiss = { inspectingPhoto = null }
         )
+    }
+}
+
+@Composable
+private fun MediaTypeSegmentedToggle(
+    selectedType: MediaFilterType,
+    photosCount: Int,
+    videosCount: Int,
+    onSelectType: (MediaFilterType) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        shape = RoundedCornerShape(16.dp),
+        color = SurfaceDark,
+        border = BorderStroke(1.dp, BorderSubtle)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            // Photos Segment
+            val photosSelected = selectedType == MediaFilterType.PHOTOS
+            Surface(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onSelectType(MediaFilterType.PHOTOS) },
+                shape = RoundedCornerShape(12.dp),
+                color = if (photosSelected) SurfaceElevated else Color.Transparent,
+                border = if (photosSelected) BorderStroke(1.dp, KeepGreen.copy(alpha = 0.7f)) else null
+            ) {
+                Row(
+                    modifier = Modifier.padding(vertical = 9.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = AppIcons.Photo,
+                        contentDescription = null,
+                        tint = if (photosSelected) KeepGreen else TextSecondary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(7.dp))
+                    Text(
+                        text = "Photos",
+                        color = if (photosSelected) TextPrimary else TextSecondary,
+                        fontSize = 13.sp,
+                        fontWeight = if (photosSelected) FontWeight.Bold else FontWeight.Medium
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = if (photosSelected) KeepGreen.copy(alpha = 0.2f) else Color.White.copy(alpha = 0.06f)
+                    ) {
+                        Text(
+                            text = photosCount.toString(),
+                            color = if (photosSelected) KeepGreen else TextSecondary.copy(alpha = 0.8f),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                        )
+                    }
+                }
+            }
+
+            // Videos Segment
+            val videosSelected = selectedType == MediaFilterType.VIDEOS
+            Surface(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onSelectType(MediaFilterType.VIDEOS) },
+                shape = RoundedCornerShape(12.dp),
+                color = if (videosSelected) SurfaceElevated else Color.Transparent,
+                border = if (videosSelected) BorderStroke(1.dp, KeepGreen.copy(alpha = 0.7f)) else null
+            ) {
+                Row(
+                    modifier = Modifier.padding(vertical = 9.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = AppIcons.Video,
+                        contentDescription = null,
+                        tint = if (videosSelected) KeepGreen else TextSecondary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(7.dp))
+                    Text(
+                        text = "Videos",
+                        color = if (videosSelected) TextPrimary else TextSecondary,
+                        fontSize = 13.sp,
+                        fontWeight = if (videosSelected) FontWeight.Bold else FontWeight.Medium
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = if (videosSelected) KeepGreen.copy(alpha = 0.2f) else Color.White.copy(alpha = 0.06f)
+                    ) {
+                        Text(
+                            text = videosCount.toString(),
+                            color = if (videosSelected) KeepGreen else TextSecondary.copy(alpha = 0.8f),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -462,7 +602,7 @@ private fun TopBar(
                         )
                     }
                     DropdownMenuItem(
-                        text = { Text("Refresh Photos", color = TextPrimary) },
+                        text = { Text("Refresh Media", color = TextPrimary) },
                         leadingIcon = {
                             Icon(Icons.Rounded.Refresh, contentDescription = null, tint = TextSecondary)
                         },
@@ -576,7 +716,7 @@ private fun BottomActionDock(
             // Delete button (Swipe Left)
             ActionCircleButton(
                 icon = Icons.Rounded.Close,
-                contentDescription = "Delete photo",
+                contentDescription = "Delete item",
                 accent = DeleteRed,
                 sizeDp = 66,
                 iconSizeDp = 32,
@@ -598,7 +738,7 @@ private fun BottomActionDock(
             // Keep button (Swipe Right)
             ActionCircleButton(
                 icon = Icons.Rounded.Check,
-                contentDescription = "Keep photo",
+                contentDescription = "Keep item",
                 accent = KeepGreen,
                 sizeDp = 66,
                 iconSizeDp = 32,
@@ -687,13 +827,19 @@ private fun ActionCircleButton(
 
 @Composable
 private fun EmptyDeckView(
+    selectedMediaType: MediaFilterType,
     selectedSource: PhotoSource,
+    otherTypeCount: Int,
     trashCount: Int,
     keptCount: Int,
     onOpenTrash: () -> Unit,
     onSwitchToAll: () -> Unit,
+    onSwitchMediaType: () -> Unit,
     onResetHistory: () -> Unit
 ) {
+    val currentTypeLabel = if (selectedMediaType == MediaFilterType.PHOTOS) "Photos" else "Videos"
+    val otherTypeLabel = if (selectedMediaType == MediaFilterType.PHOTOS) "Videos" else "Photos"
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -720,9 +866,9 @@ private fun EmptyDeckView(
 
         Text(
             text = if (selectedSource == PhotoSource.ALL) {
-                "All caught up!"
+                "All $currentTypeLabel caught up!"
             } else {
-                "No more ${selectedSource.label} photos"
+                "No more ${selectedSource.label} $currentTypeLabel"
             },
             color = TextPrimary,
             fontSize = 22.sp,
@@ -734,16 +880,16 @@ private fun EmptyDeckView(
 
         Text(
             text = if (trashCount > 0) {
-                "You have $trashCount photo(s) in Trash ready to be permanently deleted."
+                "You have $trashCount item(s) in Trash ready to be permanently deleted."
             } else {
-                "Every photo in this view has been reviewed."
+                "Every item in this view has been reviewed."
             },
             color = TextSecondary,
             fontSize = 14.sp,
             textAlign = TextAlign.Center
         )
 
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
         if (trashCount > 0) {
             Button(
@@ -757,13 +903,25 @@ private fun EmptyDeckView(
             Spacer(modifier = Modifier.height(10.dp))
         }
 
+        if (otherTypeCount > 0) {
+            Button(
+                onClick = onSwitchMediaType,
+                colors = ButtonDefaults.buttonColors(containerColor = KeepGreen, contentColor = Color.Black),
+                shape = RoundedCornerShape(14.dp),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp)
+            ) {
+                Text("Review $otherTypeLabel ($otherTypeCount remaining)", fontWeight = FontWeight.Bold)
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+        }
+
         if (selectedSource != PhotoSource.ALL) {
             OutlinedButton(
                 onClick = onSwitchToAll,
                 border = BorderStroke(1.dp, BorderSubtle),
                 shape = RoundedCornerShape(14.dp)
             ) {
-                Text("View All Photos", color = TextPrimary)
+                Text("View All $currentTypeLabel", color = TextPrimary)
             }
         } else if (keptCount > 0) {
             OutlinedButton(
@@ -771,7 +929,7 @@ private fun EmptyDeckView(
                 border = BorderStroke(1.dp, BorderSubtle),
                 shape = RoundedCornerShape(14.dp)
             ) {
-                Text("Review Kept Photos Again ($keptCount)", color = TextPrimary)
+                Text("Review Kept Items Again ($keptCount)", color = TextPrimary)
             }
         }
     }
@@ -806,7 +964,7 @@ private fun PermissionOnboarding(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "Clean up your photos with a swipe",
+            text = "Clean up your photos & videos",
             color = TextPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.ExtraBold,
@@ -816,7 +974,7 @@ private fun PermissionOnboarding(
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = "SwipeClean loads pictures from WhatsApp, Telegram, and your Gallery so you can swipe left to delete and right to keep.",
+            text = "SwipeClean loads pictures and videos from WhatsApp, Telegram, and your Gallery so you can swipe left to delete and right to keep without mixing them up.",
             color = TextSecondary,
             fontSize = 14.sp,
             textAlign = TextAlign.Center,
@@ -834,7 +992,7 @@ private fun PermissionOnboarding(
                 .height(54.dp)
         ) {
             Text(
-                text = "Allow Photo Access",
+                text = "Allow Photos & Videos Access",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )

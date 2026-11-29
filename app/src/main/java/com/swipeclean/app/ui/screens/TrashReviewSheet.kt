@@ -50,6 +50,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.swipeclean.app.model.PhotoItem
 import com.swipeclean.app.model.formatBytes
+import com.swipeclean.app.ui.components.AppIcons
 import com.swipeclean.app.ui.components.sourceVisuals
 import com.swipeclean.app.ui.theme.BorderSubtle
 import com.swipeclean.app.ui.theme.DeleteRed
@@ -105,7 +106,7 @@ fun TrashReviewSheet(
                         color = TextPrimary
                     )
                     Text(
-                        text = "${trashQueue.size} photos • ${formatBytes(totalBytes)} to free",
+                        text = "${trashQueue.size} items • ${formatBytes(totalBytes)} to free",
                         fontSize = 13.sp,
                         color = TextSecondary
                     )
@@ -134,7 +135,7 @@ fun TrashReviewSheet(
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Tap any photo below to rescue it back to the deck.",
+                text = "Tap any item below to rescue it back to the deck.",
                 fontSize = 12.sp,
                 color = TextSecondary
             )
@@ -149,7 +150,7 @@ fun TrashReviewSheet(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Trash is empty. Swipe left on photos to add them here.",
+                        text = "Trash is empty. Swipe left to stage items for deletion.",
                         color = TextSecondary,
                         fontSize = 14.sp
                     )
@@ -200,9 +201,9 @@ fun TrashReviewSheet(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = if (trashQueue.size == 1) {
-                        "Delete 1 Photo (${formatBytes(totalBytes)})"
+                        "Delete 1 Item (${formatBytes(totalBytes)})"
                     } else {
-                        "Delete ${trashQueue.size} Photos (${formatBytes(totalBytes)})"
+                        "Delete ${trashQueue.size} Items (${formatBytes(totalBytes)})"
                     },
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
@@ -241,7 +242,7 @@ private fun TrashPhotoTile(
             modifier = Modifier.fillMaxSize()
         )
 
-        // Source dot indicator bottom-left
+        // Source indicator bottom-left
         Surface(
             shape = RoundedCornerShape(6.dp),
             color = Color.Black.copy(alpha = 0.65f),
@@ -256,6 +257,36 @@ private fun TrashPhotoTile(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
             )
+        }
+
+        // Video duration badge bottom-right
+        if (photo.isVideo) {
+            Surface(
+                shape = RoundedCornerShape(6.dp),
+                color = Color.Black.copy(alpha = 0.75f),
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(6.dp)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = AppIcons.Play,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(9.dp)
+                    )
+                    Spacer(modifier = Modifier.width(2.dp))
+                    Text(
+                        text = photo.formattedDuration,
+                        color = Color.White,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
         }
 
         // Rescue button top-right
