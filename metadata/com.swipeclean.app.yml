@@ -1,8 +1,8 @@
 Categories:
   - Multimedia
 License: Apache-2.0
-SourceCode: https://github.com/USERNAME/swipeclean
-IssueTracker: https://github.com/USERNAME/swipeclean/issues
+SourceCode: https://github.com/tananakaka2-rgb/swipeclean
+IssueTracker: https://github.com/tananakaka2-rgb/swipeclean/issues
 
 AutoName: SwipeClean
 Summary: Clean unwanted photos from WhatsApp, Telegram, and Gallery with swipe gestures
@@ -14,7 +14,7 @@ Description: |-
   Tap any photo to zoom and inspect full metadata. 100% private and on-device.
 
 RepoType: git
-Repo: https://github.com/USERNAME/swipeclean.git
+Repo: https://github.com/tananakaka2-rgb/swipeclean.git
 
 Builds:
   - versionName: '1.0'

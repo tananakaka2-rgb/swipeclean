@@ -18,3 +18,8 @@ SwipeClean is an open-source Android utility that helps you clean unwanted photo
 
 ## License
 Licensed under the Apache License, Version 2.0.
+
+## Support
+If SwipeClean helped you free up storage, consider buying me a coffee:
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-rendor-orange?style=flat&logo=buy-me-a-coffee)](https://buymeacoffee.com/rendor)
+
