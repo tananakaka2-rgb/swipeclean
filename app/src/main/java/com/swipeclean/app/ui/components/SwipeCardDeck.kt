@@ -1,10 +1,12 @@
 package com.swipeclean.app.ui.components
 
+import android.graphics.Bitmap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -43,6 +46,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -71,6 +75,8 @@ import com.swipeclean.app.ui.theme.TelegramBlue
 import com.swipeclean.app.ui.theme.TextPrimary
 import com.swipeclean.app.ui.theme.TextSecondary
 import com.swipeclean.app.ui.theme.WhatsAppGreen
+import com.swipeclean.app.util.VideoPreviewSampler
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -100,7 +106,7 @@ fun SwipeCardDeck(
     val swipeThresholdPx = screenWidthPx * 0.28f
     val dismissTargetPx = screenWidthPx * 1.45f
 
-    // Preload next 3 photos/video thumbnails so transitions are instant
+    // Preload next 3 thumbnails
     LaunchedEffect(photos.take(4).map { it.stableKey }) {
         photos.drop(1).take(3).forEach { nextPhoto ->
             val request = ImageRequest.Builder(context)
@@ -158,6 +164,7 @@ fun SwipeCardDeck(
                     photo = nextPhoto,
                     imageLoader = imageLoader,
                     swipeFractionX = 0f,
+                    isActiveCard = false,
                     onClick = {},
                     modifier = Modifier
                         .fillMaxSize()
@@ -179,6 +186,7 @@ fun SwipeCardDeck(
                 photo = topPhoto,
                 imageLoader = imageLoader,
                 swipeFractionX = swipeFractionX,
+                isActiveCard = true,
                 onClick = {
                     if (!isDismissing && abs(offsetX.value) < 12f) {
                         onPhotoClick(topPhoto)
@@ -260,12 +268,39 @@ private fun PhotoSwipeCard(
     photo: PhotoItem,
     imageLoader: ImageLoader,
     swipeFractionX: Float,
+    isActiveCard: Boolean = false,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val keepAlpha = swipeFractionX.coerceIn(0f, 1f)
     val deleteAlpha = (-swipeFractionX).coerceIn(0f, 1f)
+
+    var previewFrames by remember(photo.stableKey) { mutableStateOf<List<Bitmap>>(emptyList()) }
+    var currentFrameIndex by remember(photo.stableKey) { mutableIntStateOf(0) }
+
+    // When this video card is active in front of the user, sample 5 frames across the video and animate them!
+    if (isActiveCard && photo.isVideo) {
+        LaunchedEffect(photo.stableKey) {
+            val frames = VideoPreviewSampler.loadPreviewFrames(
+                context = context,
+                uri = photo.uri,
+                filePath = photo.filePath,
+                durationMs = photo.durationMs,
+                frameCount = 5
+            )
+            previewFrames = frames
+        }
+
+        if (previewFrames.isNotEmpty()) {
+            LaunchedEffect(previewFrames) {
+                while (true) {
+                    delay(440) // Smooth ~2.3 FPS animated GIF preview
+                    currentFrameIndex = (currentFrameIndex + 1) % previewFrames.size
+                }
+            }
+        }
+    }
 
     val borderColor = when {
         keepAlpha > 0.08f -> KeepGreen.copy(alpha = (keepAlpha * 0.9f).coerceIn(0f, 0.9f))
@@ -285,50 +320,74 @@ private fun PhotoSwipeCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 10.dp)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            AsyncImage(
-                model = remember(photo.stableKey) {
-                    ImageRequest.Builder(context)
-                        .data(photo.uri)
-                        .size(1200, 1600)
-                        .crossfade(120)
-                        .build()
-                },
-                imageLoader = imageLoader,
-                contentDescription = photo.displayName,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .alpha(0.18f)
-            )
+            val currentFrame = if (previewFrames.isNotEmpty()) {
+                previewFrames.getOrNull(currentFrameIndex)
+            } else null
 
-            AsyncImage(
-                model = remember(photo.stableKey) {
-                    ImageRequest.Builder(context)
-                        .data(photo.uri)
-                        .size(1200, 1600)
-                        .crossfade(120)
-                        .build()
-                },
-                imageLoader = imageLoader,
-                contentDescription = photo.displayName,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize()
-            )
+            if (currentFrame != null) {
+                // Animated multi-frame GIF preview
+                Image(
+                    bitmap = currentFrame.asImageBitmap(),
+                    contentDescription = photo.displayName,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .alpha(0.18f)
+                )
+
+                Image(
+                    bitmap = currentFrame.asImageBitmap(),
+                    contentDescription = photo.displayName,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else {
+                // Initial scene screenshot (beginning of video / image)
+                AsyncImage(
+                    model = remember(photo.stableKey) {
+                        ImageRequest.Builder(context)
+                            .data(photo.uri)
+                            .size(1200, 1600)
+                            .crossfade(120)
+                            .build()
+                    },
+                    imageLoader = imageLoader,
+                    contentDescription = photo.displayName,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .alpha(0.18f)
+                )
+
+                AsyncImage(
+                    model = remember(photo.stableKey) {
+                        ImageRequest.Builder(context)
+                            .data(photo.uri)
+                            .size(1200, 1600)
+                            .crossfade(120)
+                            .build()
+                    },
+                    imageLoader = imageLoader,
+                    contentDescription = photo.displayName,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
 
             // Center Play Icon if it's a video
             if (photo.isVideo) {
                 Surface(
                     shape = CircleShape,
-                    color = Color.Black.copy(alpha = 0.55f),
+                    color = Color.Black.copy(alpha = 0.50f),
                     border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.5f)),
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .size(64.dp)
+                        .size(62.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = AppIcons.Play,
-                            contentDescription = "Play Video",
+                            contentDescription = "Play Full Video",
                             tint = Color.White,
                             modifier = Modifier
                                 .size(28.dp)
@@ -366,7 +425,7 @@ private fun PhotoSwipeCard(
                     )
             )
 
-            // Top row: Source badge + Video Duration + Zoom hint
+            // Top row: Source badge + Video Duration & GIF preview indicator + Zoom hint
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -381,8 +440,11 @@ private fun PhotoSwipeCard(
                         Spacer(modifier = Modifier.width(8.dp))
                         Surface(
                             shape = RoundedCornerShape(50),
-                            color = Color.Black.copy(alpha = 0.65f),
-                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.25f))
+                            color = Color.Black.copy(alpha = 0.68f),
+                            border = BorderStroke(
+                                1.dp,
+                                if (previewFrames.isNotEmpty()) KeepGreen.copy(alpha = 0.65f) else Color.White.copy(alpha = 0.25f)
+                            )
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
@@ -391,12 +453,16 @@ private fun PhotoSwipeCard(
                                 Icon(
                                     imageVector = AppIcons.Play,
                                     contentDescription = null,
-                                    tint = Color.White,
+                                    tint = if (previewFrames.isNotEmpty()) KeepGreen else Color.White,
                                     modifier = Modifier.size(11.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = photo.formattedDuration,
+                                    text = if (previewFrames.isNotEmpty()) {
+                                        "GIF PREVIEW • ${photo.formattedDuration}"
+                                    } else {
+                                        photo.formattedDuration
+                                    },
                                     color = Color.White,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold
@@ -413,12 +479,34 @@ private fun PhotoSwipeCard(
                 ) {
                     Icon(
                         imageVector = if (photo.isVideo) AppIcons.Play else AppIcons.ZoomIn,
-                        contentDescription = if (photo.isVideo) "Play video" else "Inspect full screen",
+                        contentDescription = if (photo.isVideo) "Play full video" else "Inspect full screen",
                         tint = Color.White.copy(alpha = 0.85f),
                         modifier = Modifier
                             .padding(8.dp)
                             .size(18.dp)
                     )
+                }
+            }
+
+            // Frame dots indicator at bottom of preview for videos
+            if (photo.isVideo && previewFrames.size > 1) {
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = 76.dp),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    previewFrames.indices.forEach { index ->
+                        Box(
+                            modifier = Modifier
+                                .size(if (index == currentFrameIndex) 6.dp else 4.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (index == currentFrameIndex) KeepGreen else Color.White.copy(alpha = 0.4f)
+                                )
+                        )
+                    }
                 }
             }
 
