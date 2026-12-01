@@ -57,6 +57,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -64,6 +65,7 @@ import androidx.compose.ui.unit.sp
 import coil.ImageLoader
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.swipeclean.app.R
 import com.swipeclean.app.model.PhotoItem
 import com.swipeclean.app.model.PhotoSource
 import com.swipeclean.app.ui.theme.BorderSubtle
@@ -387,7 +389,7 @@ private fun PhotoSwipeCard(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = AppIcons.Play,
-                            contentDescription = "Play Full Video",
+                            contentDescription = stringResource(R.string.cd_play_full_video),
                             tint = Color.White,
                             modifier = Modifier
                                 .size(28.dp)
@@ -459,7 +461,7 @@ private fun PhotoSwipeCard(
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = if (previewFrames.isNotEmpty()) {
-                                        "GIF PREVIEW • ${photo.formattedDuration}"
+                                        stringResource(R.string.badge_gif_preview, photo.formattedDuration)
                                     } else {
                                         photo.formattedDuration
                                     },
@@ -479,7 +481,9 @@ private fun PhotoSwipeCard(
                 ) {
                     Icon(
                         imageVector = if (photo.isVideo) AppIcons.Play else AppIcons.ZoomIn,
-                        contentDescription = if (photo.isVideo) "Play full video" else "Inspect full screen",
+                        contentDescription = stringResource(
+                            if (photo.isVideo) R.string.cd_play_full_video else R.string.cd_inspect_fullscreen
+                        ),
                         tint = Color.White.copy(alpha = 0.85f),
                         modifier = Modifier
                             .padding(8.dp)
@@ -513,7 +517,7 @@ private fun PhotoSwipeCard(
             // KEEP Stamp (left side when swiping right)
             if (keepAlpha > 0.05f) {
                 SwipeStamp(
-                    label = "KEEP",
+                    label = stringResource(R.string.stamp_keep),
                     color = KeepGreen,
                     rotation = -14f,
                     modifier = Modifier
@@ -526,7 +530,7 @@ private fun PhotoSwipeCard(
             // DELETE Stamp (right side when swiping left)
             if (deleteAlpha > 0.05f) {
                 SwipeStamp(
-                    label = "DELETE",
+                    label = stringResource(R.string.stamp_delete),
                     color = DeleteRed,
                     rotation = 14f,
                     modifier = Modifier
@@ -567,8 +571,9 @@ private fun PhotoSwipeCard(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        val dateText = remember(photo.dateAddedSec) {
-                            formatPhotoDate(photo.dateAddedSec)
+                        val unknownDateText = stringResource(R.string.unknown_date)
+                        val dateText = remember(photo.dateAddedSec, unknownDateText) {
+                            formatPhotoDate(photo.dateAddedSec, unknownDateText)
                         }
                         val dims = if (photo.width > 0 && photo.height > 0) {
                             " • ${photo.width}×${photo.height}"
@@ -609,10 +614,11 @@ fun SourceBadge(
     modifier: Modifier = Modifier
 ) {
     val (accent, icon) = sourceVisuals(source)
-    val label = if (bucketName.isNotBlank() && !bucketName.equals(source.label, ignoreCase = true)) {
-        "${source.label} • $bucketName"
+    val sourceLabel = stringResource(source.labelRes)
+    val label = if (bucketName.isNotBlank() && !bucketName.equals(sourceLabel, ignoreCase = true)) {
+        "$sourceLabel • $bucketName"
     } else {
-        source.label
+        sourceLabel
     }
 
     Surface(
@@ -627,7 +633,7 @@ fun SourceBadge(
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = source.label,
+                contentDescription = sourceLabel,
                 tint = accent,
                 modifier = Modifier.size(15.dp)
             )
@@ -678,8 +684,8 @@ fun sourceVisuals(source: PhotoSource): Pair<Color, ImageVector> {
     }
 }
 
-fun formatPhotoDate(epochSeconds: Long): String {
-    if (epochSeconds <= 0L) return "Unknown date"
+fun formatPhotoDate(epochSeconds: Long, unknownLabel: String = "Unknown date"): String {
+    if (epochSeconds <= 0L) return unknownLabel
     val formatter = SimpleDateFormat("MMM d, yyyy • HH:mm", Locale.getDefault())
     return formatter.format(Date(epochSeconds * 1000L))
 }

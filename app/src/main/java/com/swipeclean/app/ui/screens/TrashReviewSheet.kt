@@ -42,12 +42,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.ImageLoader
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.swipeclean.app.R
 import com.swipeclean.app.model.PhotoItem
 import com.swipeclean.app.model.formatBytes
 import com.swipeclean.app.ui.components.AppIcons
@@ -98,15 +100,15 @@ fun TrashReviewSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Ready to Delete",
+                        text = stringResource(R.string.trash_sheet_title),
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
                     Text(
-                        text = "${trashQueue.size} items • ${formatBytes(totalBytes)} to free",
+                        text = stringResource(R.string.trash_sheet_subtitle, trashQueue.size, formatBytes(totalBytes)),
                         fontSize = 13.sp,
                         color = TextSecondary
                     )
@@ -128,14 +130,18 @@ fun TrashReviewSheet(
                             tint = TextPrimary
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Restore All", color = TextPrimary, fontSize = 12.sp)
+                        Text(
+                            text = stringResource(R.string.trash_sheet_restore_all),
+                            color = TextPrimary,
+                            fontSize = 12.sp
+                        )
                     }
                 }
             }
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Tap any item below to rescue it back to the deck.",
+                text = stringResource(R.string.trash_sheet_rescue_hint),
                 fontSize = 12.sp,
                 color = TextSecondary
             )
@@ -150,7 +156,7 @@ fun TrashReviewSheet(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Trash is empty. Swipe left to stage items for deletion.",
+                        text = stringResource(R.string.trash_sheet_empty),
                         color = TextSecondary,
                         fontSize = 14.sp
                     )
@@ -201,9 +207,9 @@ fun TrashReviewSheet(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = if (trashQueue.size == 1) {
-                        "Delete 1 Item (${formatBytes(totalBytes)})"
+                        stringResource(R.string.trash_sheet_delete_one, formatBytes(totalBytes))
                     } else {
-                        "Delete ${trashQueue.size} Items (${formatBytes(totalBytes)})"
+                        stringResource(R.string.trash_sheet_delete_many, trashQueue.size, formatBytes(totalBytes))
                     },
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
@@ -223,6 +229,7 @@ private fun TrashPhotoTile(
 ) {
     val context = LocalContext.current
     val (accent, _) = sourceVisuals(photo.source)
+    val sourceShort = stringResource(photo.source.labelRes).take(2).uppercase()
 
     Box(
         modifier = Modifier
@@ -251,7 +258,7 @@ private fun TrashPhotoTile(
                 .padding(6.dp)
         ) {
             Text(
-                text = photo.source.label.take(2).uppercase(),
+                text = sourceShort,
                 color = accent,
                 fontSize = 9.sp,
                 fontWeight = FontWeight.Bold,
@@ -301,7 +308,7 @@ private fun TrashPhotoTile(
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = Icons.Rounded.Close,
-                    contentDescription = "Rescue photo",
+                    contentDescription = stringResource(R.string.cd_rescue_item),
                     tint = Color.White,
                     modifier = Modifier.size(14.dp)
                 )

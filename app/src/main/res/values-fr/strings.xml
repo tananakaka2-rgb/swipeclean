@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">Photos</string>
+    <string name="media_type_videos">Vidéos</string>
+    <string name="source_all">Tout</string>
+    <string name="source_gallery">Galerie</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">Plus récents</string>
+    <string name="sort_oldest">Plus anciens</string>
+    <string name="sort_largest">Plus volumineux</string>
+    <string name="sort_shuffle">Aléatoire</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">DIRECT</string>
+    <string name="session_freed">%1$s libérés (%2$d supprimés)</string>
+    <string name="trash_label">Corbeille</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">Suppression instantanée</string>
+    <string name="menu_instant_delete_desc">Supprimer immédiatement en glissant à gauche</string>
+    <string name="menu_instant_delete_requires_access">Nécessite l\'accès à tous les fichiers</string>
+    <string name="menu_enable_all_files">Activer l\'accès à tous les fichiers</string>
+    <string name="menu_refresh_media">Actualiser les médias</string>
+    <string name="menu_reset_history">Réinitialiser l\'historique</string>
+    <string name="menu_buy_coffee">☕ M\'offrir un café</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">GARDER</string>
+    <string name="stamp_delete">SUPPRIMER</string>
+    <string name="badge_gif_preview">APERÇU GIF • %1$s</string>
+    <string name="unknown_date">Date inconnue</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">File de la corbeille</string>
+    <string name="cd_sort_media">Trier les médias</string>
+    <string name="cd_more_options">Plus d\'options</string>
+    <string name="cd_delete_item">Supprimer l\'élément</string>
+    <string name="cd_undo_swipe">Annuler le dernier geste</string>
+    <string name="cd_keep_item">Garder l\'élément</string>
+    <string name="cd_play_full_video">Lire la vidéo complète</string>
+    <string name="cd_inspect_fullscreen">Afficher en plein écran</string>
+    <string name="cd_close">Fermer</string>
+    <string name="cd_rescue_item">Restaurer l\'élément</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← Gauche pour supprimer direct  •  Droite pour garder →</string>
+    <string name="hint_swipe_trash">← Gauche vers la corbeille  •  Droite pour garder →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">Analyse des photos et vidéos…</string>
+    <string name="empty_all_photos">Toutes les photos sont triées !</string>
+    <string name="empty_all_videos">Toutes les vidéos sont triées !</string>
+    <string name="empty_source_photos">Plus aucune photo de %1$s</string>
+    <string name="empty_source_videos">Plus aucune vidéo de %1$s</string>
+    <string name="empty_trash_waiting">Vous avez %1$d élément(s) dans la corbeille prêts à être supprimés.</string>
+    <string name="empty_all_reviewed">Tous les éléments de cette vue ont été triés.</string>
+    <string name="action_review_empty_trash">Vérifier et vider la corbeille (%1$d)</string>
+    <string name="action_review_photos_remaining">Trier les photos (%1$d restantes)</string>
+    <string name="action_review_videos_remaining">Trier les vidéos (%1$d restantes)</string>
+    <string name="action_view_all_photos">Voir toutes les photos</string>
+    <string name="action_view_all_videos">Voir toutes les vidéos</string>
+    <string name="action_review_kept_again">Revoir les éléments gardés (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">Triez vos photos et vidéos</string>
+    <string name="onboarding_subtitle">SwipeClean charge vos photos et vidéos de WhatsApp, Telegram et de la Galerie : glissez à gauche pour supprimer et à droite pour garder, sans les mélanger.</string>
+    <string name="onboarding_allow_button">Autoriser l\'accès aux photos et vidéos</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">Prêt à supprimer</string>
+    <string name="trash_sheet_subtitle">%1$d éléments • %2$s à libérer</string>
+    <string name="trash_sheet_restore_all">Tout restaurer</string>
+    <string name="trash_sheet_rescue_hint">Appuyez sur un élément pour le remettre dans la pile.</string>
+    <string name="trash_sheet_empty">La corbeille est vide. Glissez à gauche pour marquer des éléments.</string>
+    <string name="trash_sheet_delete_one">Supprimer 1 élément (%1$s)</string>
+    <string name="trash_sheet_delete_many">Supprimer %1$d éléments (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">Tous les éléments ont été restaurés</string>
+    <string name="snackbar_delete_failed">Impossible de supprimer %1$d fichier(s)</string>
+    <string name="snackbar_delete_cancelled">Suppression annulée</string>
+    <string name="snackbar_deleted_one">1 élément supprimé • %1$s libérés</string>
+    <string name="snackbar_deleted_many">%1$d éléments supprimés • %2$s libérés</string>
+    <string name="snackbar_instant_on">Suppression instantanée ACTIVÉE : glisser à gauche supprime aussitôt</string>
+    <string name="snackbar_instant_off">Corbeille sécurisée ACTIVÉE : vérifiez avant de supprimer</string>
+    <string name="snackbar_history_cleared">Historique effacé — tous les éléments sont de retour</string>
+</resources>

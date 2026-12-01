@@ -6,7 +6,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -61,11 +60,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.ImageLoader
+import com.swipeclean.app.R
 import com.swipeclean.app.model.MediaFilterType
 import com.swipeclean.app.model.PhotoItem
 import com.swipeclean.app.model.PhotoSource
@@ -206,7 +208,7 @@ fun MainScreen(
                                 CircularProgressIndicator(color = KeepGreen)
                                 Spacer(modifier = Modifier.height(14.dp))
                                 Text(
-                                    text = "Scanning Photos & Videos...",
+                                    text = stringResource(R.string.loading_scanning),
                                     color = TextSecondary,
                                     fontSize = 14.sp
                                 )
@@ -323,7 +325,7 @@ private fun MediaTypeSegmentedToggle(
                 border = if (photosSelected) BorderStroke(1.dp, KeepGreen.copy(alpha = 0.7f)) else null
             ) {
                 Row(
-                    modifier = Modifier.padding(vertical = 9.dp),
+                    modifier = Modifier.padding(vertical = 9.dp, horizontal = 6.dp),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -333,12 +335,14 @@ private fun MediaTypeSegmentedToggle(
                         tint = if (photosSelected) KeepGreen else TextSecondary,
                         modifier = Modifier.size(16.dp)
                     )
-                    Spacer(modifier = Modifier.width(7.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Photos",
+                        text = stringResource(R.string.media_type_photos),
                         color = if (photosSelected) TextPrimary else TextSecondary,
                         fontSize = 13.sp,
-                        fontWeight = if (photosSelected) FontWeight.Bold else FontWeight.Medium
+                        fontWeight = if (photosSelected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Surface(
@@ -368,7 +372,7 @@ private fun MediaTypeSegmentedToggle(
                 border = if (videosSelected) BorderStroke(1.dp, KeepGreen.copy(alpha = 0.7f)) else null
             ) {
                 Row(
-                    modifier = Modifier.padding(vertical = 9.dp),
+                    modifier = Modifier.padding(vertical = 9.dp, horizontal = 6.dp),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -378,12 +382,14 @@ private fun MediaTypeSegmentedToggle(
                         tint = if (videosSelected) KeepGreen else TextSecondary,
                         modifier = Modifier.size(16.dp)
                     )
-                    Spacer(modifier = Modifier.width(7.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Videos",
+                        text = stringResource(R.string.media_type_videos),
                         color = if (videosSelected) TextPrimary else TextSecondary,
                         fontSize = 13.sp,
-                        fontWeight = if (videosSelected) FontWeight.Bold else FontWeight.Medium
+                        fontWeight = if (videosSelected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Surface(
@@ -426,10 +432,10 @@ private fun TopBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "SwipeClean",
+                    text = stringResource(R.string.app_name),
                     color = TextPrimary,
                     fontSize = 21.sp,
                     fontWeight = FontWeight.ExtraBold,
@@ -453,7 +459,7 @@ private fun TopBar(
                                 modifier = Modifier.size(12.dp)
                             )
                             Text(
-                                text = "INSTANT",
+                                text = stringResource(R.string.badge_instant),
                                 color = DeleteRed,
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold
@@ -464,10 +470,16 @@ private fun TopBar(
             }
             if (state.totalDeletedCountSession > 0) {
                 Text(
-                    text = "Freed ${formatBytes(state.totalFreedBytesSession)} (${state.totalDeletedCountSession} deleted)",
+                    text = stringResource(
+                        R.string.session_freed,
+                        formatBytes(state.totalFreedBytesSession),
+                        state.totalDeletedCountSession
+                    ),
                     color = KeepGreen,
                     fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
@@ -492,16 +504,16 @@ private fun TopBar(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Delete,
-                        contentDescription = "Trash queue",
+                        contentDescription = stringResource(R.string.cd_trash_queue),
                         tint = if (trashCount > 0) DeleteRed else TextSecondary,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(5.dp))
                     Text(
                         text = if (trashCount > 0) {
-                            "$trashCount • ${formatBytes(state.trashTotalBytes)}"
+                            stringResource(R.string.trash_count_size, trashCount, formatBytes(state.trashTotalBytes))
                         } else {
-                            "Trash"
+                            stringResource(R.string.trash_label)
                         },
                         color = if (trashCount > 0) Color.White else TextSecondary,
                         fontSize = 12.sp,
@@ -517,7 +529,7 @@ private fun TopBar(
                 IconButton(onClick = { onToggleSortMenu(true) }) {
                     Icon(
                         imageVector = AppIcons.Sort,
-                        contentDescription = "Sort photos",
+                        contentDescription = stringResource(R.string.cd_sort_media),
                         tint = TextPrimary
                     )
                 }
@@ -530,7 +542,7 @@ private fun TopBar(
                         DropdownMenuItem(
                             text = {
                                 Text(
-                                    text = order.label,
+                                    text = stringResource(order.labelRes),
                                     color = if (state.sortOrder == order) KeepGreen else TextPrimary,
                                     fontWeight = if (state.sortOrder == order) FontWeight.Bold else FontWeight.Normal
                                 )
@@ -556,7 +568,7 @@ private fun TopBar(
                 IconButton(onClick = { onToggleMenu(true) }) {
                     Icon(
                         imageVector = Icons.Rounded.MoreVert,
-                        contentDescription = "More options",
+                        contentDescription = stringResource(R.string.cd_more_options),
                         tint = TextPrimary
                     )
                 }
@@ -573,9 +585,19 @@ private fun TopBar(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.padding(end = 12.dp)) {
-                                    Text("Instant Delete", color = TextPrimary, fontSize = 14.sp)
                                     Text(
-                                        text = if (state.hasAllFilesAccess) "Delete immediately on left swipe" else "Requires All Files Access",
+                                        text = stringResource(R.string.menu_instant_delete),
+                                        color = TextPrimary,
+                                        fontSize = 14.sp
+                                    )
+                                    Text(
+                                        text = stringResource(
+                                            if (state.hasAllFilesAccess) {
+                                                R.string.menu_instant_delete_desc
+                                            } else {
+                                                R.string.menu_instant_delete_requires_access
+                                            }
+                                        ),
                                         color = TextSecondary,
                                         fontSize = 11.sp
                                     )
@@ -594,7 +616,7 @@ private fun TopBar(
                     HorizontalDivider(color = BorderSubtle)
                     if (!state.hasAllFilesAccess) {
                         DropdownMenuItem(
-                            text = { Text("Enable All Files Access", color = TextPrimary) },
+                            text = { Text(stringResource(R.string.menu_enable_all_files), color = TextPrimary) },
                             leadingIcon = {
                                 Icon(AppIcons.Folder, contentDescription = null, tint = UndoAmber)
                             },
@@ -602,14 +624,14 @@ private fun TopBar(
                         )
                     }
                     DropdownMenuItem(
-                        text = { Text("Refresh Media", color = TextPrimary) },
+                        text = { Text(stringResource(R.string.menu_refresh_media), color = TextPrimary) },
                         leadingIcon = {
                             Icon(Icons.Rounded.Refresh, contentDescription = null, tint = TextSecondary)
                         },
                         onClick = onRefresh
                     )
                     DropdownMenuItem(
-                        text = { Text("Reset Reviewed History", color = TextPrimary) },
+                        text = { Text(stringResource(R.string.menu_reset_history), color = TextPrimary) },
                         leadingIcon = {
                             Icon(AppIcons.Undo, contentDescription = null, tint = TextSecondary)
                         },
@@ -617,7 +639,7 @@ private fun TopBar(
                     )
                     HorizontalDivider(color = BorderSubtle)
                     DropdownMenuItem(
-                        text = { Text("☕ Buy me a coffee", color = TextPrimary) },
+                        text = { Text(stringResource(R.string.menu_buy_coffee), color = TextPrimary) },
                         onClick = {
                             onToggleMenu(false)
                             try {
@@ -675,7 +697,7 @@ private fun SourceFilterRow(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = source.label,
+                        text = stringResource(source.labelRes),
                         color = if (selected) TextPrimary else TextSecondary,
                         fontSize = 13.sp,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
@@ -716,7 +738,7 @@ private fun BottomActionDock(
             // Delete button (Swipe Left)
             ActionCircleButton(
                 icon = Icons.Rounded.Close,
-                contentDescription = "Delete item",
+                contentDescription = stringResource(R.string.cd_delete_item),
                 accent = DeleteRed,
                 sizeDp = 66,
                 iconSizeDp = 32,
@@ -727,7 +749,7 @@ private fun BottomActionDock(
             // Undo button
             ActionCircleButton(
                 icon = AppIcons.Undo,
-                contentDescription = "Undo last swipe",
+                contentDescription = stringResource(R.string.cd_undo_swipe),
                 accent = UndoAmber,
                 sizeDp = 50,
                 iconSizeDp = 24,
@@ -738,7 +760,7 @@ private fun BottomActionDock(
             // Keep button (Swipe Right)
             ActionCircleButton(
                 icon = Icons.Rounded.Check,
-                contentDescription = "Keep item",
+                contentDescription = stringResource(R.string.cd_keep_item),
                 accent = KeepGreen,
                 sizeDp = 66,
                 iconSizeDp = 32,
@@ -751,13 +773,13 @@ private fun BottomActionDock(
 
         AnimatedVisibility(visible = canSwipe, enter = fadeIn(), exit = fadeOut()) {
             Text(
-                text = if (instantDeleteActive) {
-                    "← Swipe left to delete instantly  •  Swipe right to keep →"
-                } else {
-                    "← Swipe left to trash  •  Swipe right to keep →"
-                },
+                text = stringResource(
+                    if (instantDeleteActive) R.string.hint_swipe_instant else R.string.hint_swipe_trash
+                ),
                 color = TextSecondary.copy(alpha = 0.75f),
-                fontSize = 11.sp
+                fontSize = 11.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 16.dp)
             )
         }
 
@@ -783,7 +805,7 @@ private fun BottomActionDock(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "☕ Buy me a coffee",
+                    text = stringResource(R.string.menu_buy_coffee),
                     color = TextSecondary.copy(alpha = 0.75f),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium
@@ -837,8 +859,8 @@ private fun EmptyDeckView(
     onSwitchMediaType: () -> Unit,
     onResetHistory: () -> Unit
 ) {
-    val currentTypeLabel = if (selectedMediaType == MediaFilterType.PHOTOS) "Photos" else "Videos"
-    val otherTypeLabel = if (selectedMediaType == MediaFilterType.PHOTOS) "Videos" else "Photos"
+    val isPhotos = selectedMediaType == MediaFilterType.PHOTOS
+    val sourceLabel = stringResource(selectedSource.labelRes)
 
     Column(
         modifier = Modifier
@@ -865,10 +887,11 @@ private fun EmptyDeckView(
         Spacer(modifier = Modifier.height(18.dp))
 
         Text(
-            text = if (selectedSource == PhotoSource.ALL) {
-                "All $currentTypeLabel caught up!"
-            } else {
-                "No more ${selectedSource.label} $currentTypeLabel"
+            text = when {
+                selectedSource == PhotoSource.ALL && isPhotos -> stringResource(R.string.empty_all_photos)
+                selectedSource == PhotoSource.ALL && !isPhotos -> stringResource(R.string.empty_all_videos)
+                isPhotos -> stringResource(R.string.empty_source_photos, sourceLabel)
+                else -> stringResource(R.string.empty_source_videos, sourceLabel)
             },
             color = TextPrimary,
             fontSize = 22.sp,
@@ -880,9 +903,9 @@ private fun EmptyDeckView(
 
         Text(
             text = if (trashCount > 0) {
-                "You have $trashCount item(s) in Trash ready to be permanently deleted."
+                stringResource(R.string.empty_trash_waiting, trashCount)
             } else {
-                "Every item in this view has been reviewed."
+                stringResource(R.string.empty_all_reviewed)
             },
             color = TextSecondary,
             fontSize = 14.sp,
@@ -898,7 +921,7 @@ private fun EmptyDeckView(
                 shape = RoundedCornerShape(14.dp),
                 contentPadding = PaddingValues(horizontal = 24.dp, vertical = 14.dp)
             ) {
-                Text("Review & Empty Trash ($trashCount)", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.action_review_empty_trash, trashCount), fontWeight = FontWeight.Bold)
             }
             Spacer(modifier = Modifier.height(10.dp))
         }
@@ -910,7 +933,13 @@ private fun EmptyDeckView(
                 shape = RoundedCornerShape(14.dp),
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp)
             ) {
-                Text("Review $otherTypeLabel ($otherTypeCount remaining)", fontWeight = FontWeight.Bold)
+                Text(
+                    text = stringResource(
+                        if (isPhotos) R.string.action_review_videos_remaining else R.string.action_review_photos_remaining,
+                        otherTypeCount
+                    ),
+                    fontWeight = FontWeight.Bold
+                )
             }
             Spacer(modifier = Modifier.height(10.dp))
         }
@@ -921,7 +950,10 @@ private fun EmptyDeckView(
                 border = BorderStroke(1.dp, BorderSubtle),
                 shape = RoundedCornerShape(14.dp)
             ) {
-                Text("View All $currentTypeLabel", color = TextPrimary)
+                Text(
+                    text = stringResource(if (isPhotos) R.string.action_view_all_photos else R.string.action_view_all_videos),
+                    color = TextPrimary
+                )
             }
         } else if (keptCount > 0) {
             OutlinedButton(
@@ -929,7 +961,7 @@ private fun EmptyDeckView(
                 border = BorderStroke(1.dp, BorderSubtle),
                 shape = RoundedCornerShape(14.dp)
             ) {
-                Text("Review Kept Items Again ($keptCount)", color = TextPrimary)
+                Text(stringResource(R.string.action_review_kept_again, keptCount), color = TextPrimary)
             }
         }
     }
@@ -964,7 +996,7 @@ private fun PermissionOnboarding(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "Clean up your photos & videos",
+            text = stringResource(R.string.onboarding_title),
             color = TextPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.ExtraBold,
@@ -974,7 +1006,7 @@ private fun PermissionOnboarding(
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = "SwipeClean loads pictures and videos from WhatsApp, Telegram, and your Gallery so you can swipe left to delete and right to keep without mixing them up.",
+            text = stringResource(R.string.onboarding_subtitle),
             color = TextSecondary,
             fontSize = 14.sp,
             textAlign = TextAlign.Center,
@@ -992,7 +1024,7 @@ private fun PermissionOnboarding(
                 .height(54.dp)
         ) {
             Text(
-                text = "Allow Photos & Videos Access",
+                text = stringResource(R.string.onboarding_allow_button),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )

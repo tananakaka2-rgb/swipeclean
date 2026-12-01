@@ -4,6 +4,7 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.swipeclean.app.R
 import com.swipeclean.app.data.KeptPhotoStore
 import com.swipeclean.app.data.PhotoRepository
 import com.swipeclean.app.model.MediaFilterType
@@ -229,11 +230,12 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun restoreAllFromTrash() {
+        val app = getApplication<Application>()
         _uiState.update { state ->
             state.copy(
                 trashQueue = emptyList(),
                 undoStack = state.undoStack.filterNot { it.decision == SwipeDecision.TRASHED },
-                snackbarMessage = "Restored all items from Trash"
+                snackbarMessage = app.getString(R.string.snackbar_restored_all)
             )
         }
     }
@@ -257,8 +259,9 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
                     )
                 )
             } else if (result.failed.isNotEmpty() && result.deleted.isEmpty()) {
+                val app = getApplication<Application>()
                 _uiState.update {
-                    it.copy(snackbarMessage = "Could not delete ${result.failed.size} file(s)")
+                    it.copy(snackbarMessage = app.getString(R.string.snackbar_delete_failed, result.failed.size))
                 }
             }
         }
@@ -270,13 +273,15 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
         if (approved && pending.isNotEmpty()) {
             applyDeletedPhotos(pending, showMessage = true)
         } else if (!approved && pending.isNotEmpty()) {
-            _uiState.update { it.copy(snackbarMessage = "Deletion cancelled") }
+            val app = getApplication<Application>()
+            _uiState.update { it.copy(snackbarMessage = app.getString(R.string.snackbar_delete_cancelled)) }
         }
     }
 
     private fun applyDeletedPhotos(deleted: List<PhotoItem>, showMessage: Boolean) {
         val deletedKeys = deleted.mapTo(HashSet()) { it.stableKey }
         val freedBytes = deleted.sumOf { it.sizeBytes }
+        val app = getApplication<Application>()
         _uiState.update { state ->
             state.copy(
                 allPhotos = state.allPhotos.filterNot { it.stableKey in deletedKeys },
@@ -285,8 +290,11 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
                 totalFreedBytesSession = state.totalFreedBytesSession + freedBytes,
                 totalDeletedCountSession = state.totalDeletedCountSession + deleted.size,
                 snackbarMessage = if (showMessage) {
-                    val noun = if (deleted.size == 1) "item" else "items"
-                    "Deleted ${deleted.size} $noun • Freed ${formatBytes(freedBytes)}"
+                    if (deleted.size == 1) {
+                        app.getString(R.string.snackbar_deleted_one, formatBytes(freedBytes))
+                    } else {
+                        app.getString(R.string.snackbar_deleted_many, deleted.size, formatBytes(freedBytes))
+                    }
                 } else state.snackbarMessage
             )
         }
@@ -294,14 +302,15 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
 
     fun setInstantDeleteEnabled(enabled: Boolean) {
         keptStore.setInstantDeleteEnabled(enabled)
+        val app = getApplication<Application>()
         _uiState.update {
             it.copy(
                 instantDeleteEnabled = enabled,
                 hasAllFilesAccess = repository.hasAllFilesAccess(),
                 snackbarMessage = if (enabled) {
-                    "Instant Delete ON: left swipe deletes immediately"
+                    app.getString(R.string.snackbar_instant_on)
                 } else {
-                    "Safe Trash Queue ON: review before deleting"
+                    app.getString(R.string.snackbar_instant_off)
                 }
             )
         }
@@ -309,11 +318,12 @@ class SwipeCleanViewModel(application: Application) : AndroidViewModel(applicati
 
     fun resetKeptHistory() {
         keptStore.clearKeptKeys()
+        val app = getApplication<Application>()
         _uiState.update {
             it.copy(
                 keptKeys = emptySet(),
                 undoStack = emptyList(),
-                snackbarMessage = "Reviewed history cleared — all items are back in the deck"
+                snackbarMessage = app.getString(R.string.snackbar_history_cleared)
             )
         }
     }

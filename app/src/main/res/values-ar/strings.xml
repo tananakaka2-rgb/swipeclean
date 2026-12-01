@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">الصور</string>
+    <string name="media_type_videos">الفيديوهات</string>
+    <string name="source_all">الكل</string>
+    <string name="source_gallery">المعرض</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">الأحدث أولاً</string>
+    <string name="sort_oldest">الأقدم أولاً</string>
+    <string name="sort_largest">الأكبر حجماً</string>
+    <string name="sort_shuffle">عشوائي</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">فوري</string>
+    <string name="session_freed">تم تحرير %1$s (حذف %2$d)</string>
+    <string name="trash_label">المهملات</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">الحذف الفوري</string>
+    <string name="menu_instant_delete_desc">حذف فوري عند السحب لليسار</string>
+    <string name="menu_instant_delete_requires_access">يتطلب الوصول إلى جميع الملفات</string>
+    <string name="menu_enable_all_files">تفعيل الوصول لجميع الملفات</string>
+    <string name="menu_refresh_media">تحديث الوسائط</string>
+    <string name="menu_reset_history">إعادة تعيين السجل</string>
+    <string name="menu_buy_coffee">☕ ادعمني بقهوة</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">إبقاء</string>
+    <string name="stamp_delete">حذف</string>
+    <string name="badge_gif_preview">معاينة GIF • %1$s</string>
+    <string name="unknown_date">تاريخ غير معروف</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">قائمة المهملات</string>
+    <string name="cd_sort_media">ترتيب الوسائط</string>
+    <string name="cd_more_options">خيارات إضافية</string>
+    <string name="cd_delete_item">حذف العنصر</string>
+    <string name="cd_undo_swipe">التراجع عن آخر سحب</string>
+    <string name="cd_keep_item">الاحتفاظ بالعنصر</string>
+    <string name="cd_play_full_video">تشغيل الفيديو كاملاً</string>
+    <string name="cd_inspect_fullscreen">عرض بملء الشاشة</string>
+    <string name="cd_close">إغلاق</string>
+    <string name="cd_rescue_item">استعادة العنصر</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← اسحب لليسار للحذف الفوري  •  اسحب لليمين للإبقاء →</string>
+    <string name="hint_swipe_trash">← اسحب لليسار للمهملات  •  اسحب لليمين للإبقاء →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">جارٍ فحص الصور والفيديوهات…</string>
+    <string name="empty_all_photos">تمت مراجعة جميع الصور!</string>
+    <string name="empty_all_videos">تمت مراجعة جميع الفيديوهات!</string>
+    <string name="empty_source_photos">لا توجد صور أخرى من %1$s</string>
+    <string name="empty_source_videos">لا توجد فيديوهات أخرى من %1$s</string>
+    <string name="empty_trash_waiting">لديك %1$d عنصر في سلة المهملات جاهز للحذف النهائي.</string>
+    <string name="empty_all_reviewed">تمت مراجعة كل العناصر في هذا العرض.</string>
+    <string name="action_review_empty_trash">مراجعة وإفراغ المهملات (%1$d)</string>
+    <string name="action_review_photos_remaining">مراجعة الصور (متبقي %1$d)</string>
+    <string name="action_review_videos_remaining">مراجعة الفيديوهات (متبقي %1$d)</string>
+    <string name="action_view_all_photos">عرض جميع الصور</string>
+    <string name="action_view_all_videos">عرض جميع الفيديوهات</string>
+    <string name="action_review_kept_again">مراجعة العناصر المحفوظة مجدداً (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">نظّف صورك وفيديوهاتك بسهولة</string>
+    <string name="onboarding_subtitle">يعرض SwipeClean الصور والفيديوهات من WhatsApp وTelegram والمعرض بشكل منفصل لتسحب لليسار للحذف ولليمين للإبقاء.</string>
+    <string name="onboarding_allow_button">السماح بالوصول للصور والفيديوهات</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">جاهز للحذف</string>
+    <string name="trash_sheet_subtitle">%1$d عناصر • سيتم تحرير %2$s</string>
+    <string name="trash_sheet_restore_all">استعادة الكل</string>
+    <string name="trash_sheet_rescue_hint">اضغط على أي عنصر أدناه لإعادته إلى القائمة.</string>
+    <string name="trash_sheet_empty">سلة المهملات فارغة. اسحب لليسار لإضافة العناصر هنا.</string>
+    <string name="trash_sheet_delete_one">حذف عنصر واحد (%1$s)</string>
+    <string name="trash_sheet_delete_many">حذف %1$d عناصر (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">تمت استعادة جميع العناصر من سلة المهملات</string>
+    <string name="snackbar_delete_failed">تعذّر حذف %1$d ملف(ات)</string>
+    <string name="snackbar_delete_cancelled">تم إلغاء الحذف</string>
+    <string name="snackbar_deleted_one">تم حذف عنصر واحد • تحرير %1$s</string>
+    <string name="snackbar_deleted_many">تم حذف %1$d عناصر • تحرير %2$s</string>
+    <string name="snackbar_instant_on">الحذف الفوري مفعّل: السحب لليسار يحذف فوراً</string>
+    <string name="snackbar_instant_off">سلة المهملات الآمنة مفعّلة: راجع قبل الحذف</string>
+    <string name="snackbar_history_cleared">تم مسح السجل — عادت جميع العناصر للقائمة</string>
+</resources>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">Fotos</string>
+    <string name="media_type_videos">Videos</string>
+    <string name="source_all">Todo</string>
+    <string name="source_gallery">Galería</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">Más recientes</string>
+    <string name="sort_oldest">Más antiguos</string>
+    <string name="sort_largest">Más pesados</string>
+    <string name="sort_shuffle">Aleatorio</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">DIRECTO</string>
+    <string name="session_freed">Liberado %1$s (%2$d eliminados)</string>
+    <string name="trash_label">Papelera</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">Borrado instantáneo</string>
+    <string name="menu_instant_delete_desc">Eliminar al instante al deslizar a la izquierda</string>
+    <string name="menu_instant_delete_requires_access">Requiere acceso a todos los archivos</string>
+    <string name="menu_enable_all_files">Activar acceso a todos los archivos</string>
+    <string name="menu_refresh_media">Actualizar archivos</string>
+    <string name="menu_reset_history">Reiniciar historial revisado</string>
+    <string name="menu_buy_coffee">☕ Invítame un café</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">GUARDAR</string>
+    <string name="stamp_delete">BORRAR</string>
+    <string name="badge_gif_preview">VISTA GIF • %1$s</string>
+    <string name="unknown_date">Fecha desconocida</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">Cola de papelera</string>
+    <string name="cd_sort_media">Ordenar archivos</string>
+    <string name="cd_more_options">Más opciones</string>
+    <string name="cd_delete_item">Eliminar elemento</string>
+    <string name="cd_undo_swipe">Deshacer último deslizamiento</string>
+    <string name="cd_keep_item">Guardar elemento</string>
+    <string name="cd_play_full_video">Reproducir video completo</string>
+    <string name="cd_inspect_fullscreen">Ver en pantalla completa</string>
+    <string name="cd_close">Cerrar</string>
+    <string name="cd_rescue_item">Rescatar elemento</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← Izquierda para borrar al instante  •  Derecha para guardar →</string>
+    <string name="hint_swipe_trash">← Izquierda a la papelera  •  Derecha para guardar →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">Escaneando fotos y videos…</string>
+    <string name="empty_all_photos">¡Todas las fotos revisadas!</string>
+    <string name="empty_all_videos">¡Todos los videos revisados!</string>
+    <string name="empty_source_photos">No quedan fotos de %1$s</string>
+    <string name="empty_source_videos">No quedan videos de %1$s</string>
+    <string name="empty_trash_waiting">Tienes %1$d elemento(s) en la Papelera listos para eliminar.</string>
+    <string name="empty_all_reviewed">Todos los elementos de esta vista han sido revisados.</string>
+    <string name="action_review_empty_trash">Revisar y vaciar papelera (%1$d)</string>
+    <string name="action_review_photos_remaining">Revisar fotos (%1$d restantes)</string>
+    <string name="action_review_videos_remaining">Revisar videos (%1$d restantes)</string>
+    <string name="action_view_all_photos">Ver todas las fotos</string>
+    <string name="action_view_all_videos">Ver todos los videos</string>
+    <string name="action_review_kept_again">Revisar guardados otra vez (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">Limpia tus fotos y videos</string>
+    <string name="onboarding_subtitle">SwipeClean carga fotos y videos de WhatsApp, Telegram y tu Galería para que deslices a la izquierda para borrar y a la derecha para guardar sin mezclarlos.</string>
+    <string name="onboarding_allow_button">Permitir acceso a fotos y videos</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">Listo para eliminar</string>
+    <string name="trash_sheet_subtitle">%1$d elementos • %2$s por liberar</string>
+    <string name="trash_sheet_restore_all">Restaurar todo</string>
+    <string name="trash_sheet_rescue_hint">Toca cualquier elemento para devolverlo a la pila.</string>
+    <string name="trash_sheet_empty">La papelera está vacía. Desliza a la izquierda para añadir elementos.</string>
+    <string name="trash_sheet_delete_one">Eliminar 1 elemento (%1$s)</string>
+    <string name="trash_sheet_delete_many">Eliminar %1$d elementos (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">Todos los elementos restaurados de la Papelera</string>
+    <string name="snackbar_delete_failed">No se pudieron eliminar %1$d archivo(s)</string>
+    <string name="snackbar_delete_cancelled">Eliminación cancelada</string>
+    <string name="snackbar_deleted_one">1 elemento eliminado • Liberado %1$s</string>
+    <string name="snackbar_deleted_many">%1$d elementos eliminados • Liberado %2$s</string>
+    <string name="snackbar_instant_on">Borrado instantáneo ACTIVADO: deslizar a la izquierda borra al momento</string>
+    <string name="snackbar_instant_off">Papelera segura ACTIVADA: revisa antes de eliminar</string>
+    <string name="snackbar_history_cleared">Historial borrado — todos los elementos volvieron a la pila</string>
+</resources>

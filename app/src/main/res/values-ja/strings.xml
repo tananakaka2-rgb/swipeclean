@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">写真</string>
+    <string name="media_type_videos">動画</string>
+    <string name="source_all">すべて</string>
+    <string name="source_gallery">ギャラリー</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">新しい順</string>
+    <string name="sort_oldest">古い順</string>
+    <string name="sort_largest">サイズが大きい順</string>
+    <string name="sort_shuffle">シャッフル</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">即削除</string>
+    <string name="session_freed">%1$s 解放（%2$d件削除）</string>
+    <string name="trash_label">ゴミ箱</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">即時削除</string>
+    <string name="menu_instant_delete_desc">左スワイプですぐに削除</string>
+    <string name="menu_instant_delete_requires_access">全ファイルへのアクセスが必要</string>
+    <string name="menu_enable_all_files">全ファイルへのアクセスを有効化</string>
+    <string name="menu_refresh_media">メディアを更新</string>
+    <string name="menu_reset_history">確認履歴をリセット</string>
+    <string name="menu_buy_coffee">☕ コーヒーをおごる</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">残す</string>
+    <string name="stamp_delete">削除</string>
+    <string name="badge_gif_preview">GIFプレビュー • %1$s</string>
+    <string name="unknown_date">日付不明</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">ゴミ箱キュー</string>
+    <string name="cd_sort_media">並べ替え</string>
+    <string name="cd_more_options">その他のオプション</string>
+    <string name="cd_delete_item">項目を削除</string>
+    <string name="cd_undo_swipe">直前の操作を元に戻す</string>
+    <string name="cd_keep_item">項目を残す</string>
+    <string name="cd_play_full_video">動画をフル再生</string>
+    <string name="cd_inspect_fullscreen">全画面で表示</string>
+    <string name="cd_close">閉じる</string>
+    <string name="cd_rescue_item">項目を復元</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← 左スワイプで即削除  •  右スワイプで残す →</string>
+    <string name="hint_swipe_trash">← 左スワイプでゴミ箱へ  •  右スワイプで残す →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">写真と動画をスキャン中…</string>
+    <string name="empty_all_photos">すべての写真を確認しました！</string>
+    <string name="empty_all_videos">すべての動画を確認しました！</string>
+    <string name="empty_source_photos">%1$sの写真はもうありません</string>
+    <string name="empty_source_videos">%1$sの動画はもうありません</string>
+    <string name="empty_trash_waiting">ゴミ箱に%1$d件の項目が削除待ちです。</string>
+    <string name="empty_all_reviewed">この表示の項目はすべて確認済みです。</string>
+    <string name="action_review_empty_trash">ゴミ箱を確認して空にする (%1$d)</string>
+    <string name="action_review_photos_remaining">写真を確認（残り%1$d件）</string>
+    <string name="action_review_videos_remaining">動画を確認（残り%1$d件）</string>
+    <string name="action_view_all_photos">すべての写真を表示</string>
+    <string name="action_view_all_videos">すべての動画を表示</string>
+    <string name="action_review_kept_again">残した項目をもう一度確認 (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">写真と動画をすっきり整理</string>
+    <string name="onboarding_subtitle">SwipeCleanはWhatsApp、Telegram、ギャラリーの写真と動画を別々に読み込み、左スワイプで削除、右スワイプで残せます。</string>
+    <string name="onboarding_allow_button">写真と動画へのアクセスを許可</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">削除予定の項目</string>
+    <string name="trash_sheet_subtitle">%1$d件 • %2$s 解放予定</string>
+    <string name="trash_sheet_restore_all">すべて復元</string>
+    <string name="trash_sheet_rescue_hint">項目をタップするとデッキに戻せます。</string>
+    <string name="trash_sheet_empty">ゴミ箱は空です。左にスワイプして項目を追加してください。</string>
+    <string name="trash_sheet_delete_one">1件を削除 (%1$s)</string>
+    <string name="trash_sheet_delete_many">%1$d件を削除 (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">ゴミ箱の項目をすべて復元しました</string>
+    <string name="snackbar_delete_failed">%1$d件のファイルを削除できませんでした</string>
+    <string name="snackbar_delete_cancelled">削除をキャンセルしました</string>
+    <string name="snackbar_deleted_one">1件を削除 • %1$s 解放しました</string>
+    <string name="snackbar_deleted_many">%1$d件を削除 • %2$s 解放しました</string>
+    <string name="snackbar_instant_on">即時削除オン：左スワイプですぐ削除されます</string>
+    <string name="snackbar_instant_off">安全なゴミ箱オン：削除前に確認できます</string>
+    <string name="snackbar_history_cleared">確認履歴をリセットしました</string>
+</resources>

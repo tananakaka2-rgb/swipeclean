@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">Fotos</string>
+    <string name="media_type_videos">Vídeos</string>
+    <string name="source_all">Todos</string>
+    <string name="source_gallery">Galeria</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">Mais recentes</string>
+    <string name="sort_oldest">Mais antigos</string>
+    <string name="sort_largest">Maiores primeiro</string>
+    <string name="sort_shuffle">Aleatório</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">DIRETO</string>
+    <string name="session_freed">Liberado %1$s (%2$d apagados)</string>
+    <string name="trash_label">Lixeira</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">Exclusão instantânea</string>
+    <string name="menu_instant_delete_desc">Apagar na hora ao deslizar à esquerda</string>
+    <string name="menu_instant_delete_requires_access">Requer acesso a todos os arquivos</string>
+    <string name="menu_enable_all_files">Ativar acesso a todos os arquivos</string>
+    <string name="menu_refresh_media">Atualizar mídia</string>
+    <string name="menu_reset_history">Limpar histórico revisado</string>
+    <string name="menu_buy_coffee">☕ Pague-me um café</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">MANTER</string>
+    <string name="stamp_delete">APAGAR</string>
+    <string name="badge_gif_preview">PRÉVIA GIF • %1$s</string>
+    <string name="unknown_date">Data desconhecida</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">Fila da lixeira</string>
+    <string name="cd_sort_media">Ordenar mídia</string>
+    <string name="cd_more_options">Mais opções</string>
+    <string name="cd_delete_item">Apagar item</string>
+    <string name="cd_undo_swipe">Desfazer último deslize</string>
+    <string name="cd_keep_item">Manter item</string>
+    <string name="cd_play_full_video">Reproduzir vídeo completo</string>
+    <string name="cd_inspect_fullscreen">Ver em tela cheia</string>
+    <string name="cd_close">Fechar</string>
+    <string name="cd_rescue_item">Restaurar item</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← Deslize à esquerda para apagar na hora  •  Direita para manter →</string>
+    <string name="hint_swipe_trash">← Deslize à esquerda para lixeira  •  Direita para manter →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">Buscando fotos e vídeos…</string>
+    <string name="empty_all_photos">Todas as fotos revisadas!</string>
+    <string name="empty_all_videos">Todos os vídeos revisados!</string>
+    <string name="empty_source_photos">Sem mais fotos de %1$s</string>
+    <string name="empty_source_videos">Sem mais vídeos de %1$s</string>
+    <string name="empty_trash_waiting">Você tem %1$d item(ns) na Lixeira prontos para exclusão definitiva.</string>
+    <string name="empty_all_reviewed">Todos os itens desta visualização foram revisados.</string>
+    <string name="action_review_empty_trash">Revisar e esvaziar lixeira (%1$d)</string>
+    <string name="action_review_photos_remaining">Revisar fotos (%1$d restantes)</string>
+    <string name="action_review_videos_remaining">Revisar vídeos (%1$d restantes)</string>
+    <string name="action_view_all_photos">Ver todas as fotos</string>
+    <string name="action_view_all_videos">Ver todos os vídeos</string>
+    <string name="action_review_kept_again">Revisar itens mantidos (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">Limpe suas fotos e vídeos</string>
+    <string name="onboarding_subtitle">O SwipeClean carrega fotos e vídeos do WhatsApp, Telegram e da Galeria para você deslizar à esquerda para apagar e à direita para manter, sem misturá-los.</string>
+    <string name="onboarding_allow_button">Permitir acesso a fotos e vídeos</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">Prontos para apagar</string>
+    <string name="trash_sheet_subtitle">%1$d itens • %2$s a liberar</string>
+    <string name="trash_sheet_restore_all">Restaurar tudo</string>
+    <string name="trash_sheet_rescue_hint">Toque em qualquer item abaixo para devolvê-lo à fila.</string>
+    <string name="trash_sheet_empty">A lixeira está vazia. Deslize à esquerda para marcar itens para exclusão.</string>
+    <string name="trash_sheet_delete_one">Apagar 1 item (%1$s)</string>
+    <string name="trash_sheet_delete_many">Apagar %1$d itens (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">Todos os itens da lixeira foram restaurados</string>
+    <string name="snackbar_delete_failed">Não foi possível apagar %1$d arquivo(s)</string>
+    <string name="snackbar_delete_cancelled">Exclusão cancelada</string>
+    <string name="snackbar_deleted_one">1 item apagado • Liberado %1$s</string>
+    <string name="snackbar_deleted_many">%1$d itens apagados • Liberado %2$s</string>
+    <string name="snackbar_instant_on">Exclusão instantânea ATIVADA: deslizar à esquerda apaga na hora</string>
+    <string name="snackbar_instant_off">Lixeira segura ATIVADA: revise antes de apagar</string>
+    <string name="snackbar_history_cleared">Histórico limpo — todos os itens voltaram à fila</string>
+</resources>

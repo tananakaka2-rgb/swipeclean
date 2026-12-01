@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">Foto</string>
+    <string name="media_type_videos">Video</string>
+    <string name="source_all">Semua</string>
+    <string name="source_gallery">Galeri</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">Terbaru</string>
+    <string name="sort_oldest">Terlama</string>
+    <string name="sort_largest">Terbesar</string>
+    <string name="sort_shuffle">Acak</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">INSTAN</string>
+    <string name="session_freed">Bebas %1$s (%2$d dihapus)</string>
+    <string name="trash_label">Sampah</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">Hapus Instan</string>
+    <string name="menu_instant_delete_desc">Hapus langsung saat geser ke kiri</string>
+    <string name="menu_instant_delete_requires_access">Memerlukan akses semua file</string>
+    <string name="menu_enable_all_files">Aktifkan akses semua file</string>
+    <string name="menu_refresh_media">Segarkan Media</string>
+    <string name="menu_reset_history">Reset Riwayat Tinjauan</string>
+    <string name="menu_buy_coffee">☕ Traktir saya kopi</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">SIMPAN</string>
+    <string name="stamp_delete">HAPUS</string>
+    <string name="badge_gif_preview">PRATINJAU GIF • %1$s</string>
+    <string name="unknown_date">Tanggal tidak diketahui</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">Antrean sampah</string>
+    <string name="cd_sort_media">Urutkan media</string>
+    <string name="cd_more_options">Opsi lainnya</string>
+    <string name="cd_delete_item">Hapus item</string>
+    <string name="cd_undo_swipe">Urungkan geseran terakhir</string>
+    <string name="cd_keep_item">Simpan item</string>
+    <string name="cd_play_full_video">Putar video penuh</string>
+    <string name="cd_inspect_fullscreen">Lihat layar penuh</string>
+    <string name="cd_close">Tutup</string>
+    <string name="cd_rescue_item">Pulihkan item</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← Geser kiri hapus langsung  •  Geser kanan simpan →</string>
+    <string name="hint_swipe_trash">← Geser kiri ke sampah  •  Geser kanan simpan →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">Memindai Foto &amp; Video…</string>
+    <string name="empty_all_photos">Semua Foto sudah ditinjau!</string>
+    <string name="empty_all_videos">Semua Video sudah ditinjau!</string>
+    <string name="empty_source_photos">Tidak ada lagi Foto %1$s</string>
+    <string name="empty_source_videos">Tidak ada lagi Video %1$s</string>
+    <string name="empty_trash_waiting">Ada %1$d item di Sampah yang siap dihapus permanen.</string>
+    <string name="empty_all_reviewed">Semua item di tampilan ini sudah ditinjau.</string>
+    <string name="action_review_empty_trash">Tinjau &amp; Kosongkan Sampah (%1$d)</string>
+    <string name="action_review_photos_remaining">Tinjau Foto (sisa %1$d)</string>
+    <string name="action_review_videos_remaining">Tinjau Video (sisa %1$d)</string>
+    <string name="action_view_all_photos">Lihat Semua Foto</string>
+    <string name="action_view_all_videos">Lihat Semua Video</string>
+    <string name="action_review_kept_again">Tinjau Ulang Item Disimpan (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">Bersihkan foto &amp; video Anda</string>
+    <string name="onboarding_subtitle">SwipeClean memuat foto dan video dari WhatsApp, Telegram, dan Galeri secara terpisah agar Anda bisa geser kiri untuk hapus dan kanan untuk simpan.</string>
+    <string name="onboarding_allow_button">Izinkan Akses Foto &amp; Video</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">Siap Dihapus</string>
+    <string name="trash_sheet_subtitle">%1$d item • %2$s akan dibebaskan</string>
+    <string name="trash_sheet_restore_all">Pulihkan Semua</string>
+    <string name="trash_sheet_rescue_hint">Ketuk item di bawah untuk mengembalikannya ke tumpukan.</string>
+    <string name="trash_sheet_empty">Sampah kosong. Geser ke kiri untuk menambahkan item.</string>
+    <string name="trash_sheet_delete_one">Hapus 1 Item (%1$s)</string>
+    <string name="trash_sheet_delete_many">Hapus %1$d Item (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">Semua item dari Sampah dipulihkan</string>
+    <string name="snackbar_delete_failed">Tidak dapat menghapus %1$d file</string>
+    <string name="snackbar_delete_cancelled">Penghapusan dibatalkan</string>
+    <string name="snackbar_deleted_one">1 item dihapus • Bebas %1$s</string>
+    <string name="snackbar_deleted_many">%1$d item dihapus • Bebas %2$s</string>
+    <string name="snackbar_instant_on">Hapus Instan AKTIF: geser kiri langsung menghapus</string>
+    <string name="snackbar_instant_off">Sampah Aman AKTIF: tinjau sebelum menghapus</string>
+    <string name="snackbar_history_cleared">Riwayat dihapus — semua item kembali ke tumpukan</string>
+</resources>

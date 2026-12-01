@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">사진</string>
+    <string name="media_type_videos">동영상</string>
+    <string name="source_all">전체</string>
+    <string name="source_gallery">갤러리</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">최신순</string>
+    <string name="sort_oldest">오래된순</string>
+    <string name="sort_largest">용량 큰순</string>
+    <string name="sort_shuffle">무작위</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">즉시</string>
+    <string name="session_freed">%1$s 확보 (%2$d개 삭제됨)</string>
+    <string name="trash_label">휴지통</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">즉시 삭제</string>
+    <string name="menu_instant_delete_desc">왼쪽으로 밀면 바로 삭제</string>
+    <string name="menu_instant_delete_requires_access">모든 파일 접근 권한 필요</string>
+    <string name="menu_enable_all_files">모든 파일 접근 허용</string>
+    <string name="menu_refresh_media">미디어 새로고침</string>
+    <string name="menu_reset_history">검토 기록 초기화</string>
+    <string name="menu_buy_coffee">☕ 커피 한 잔 후원하기</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">보관</string>
+    <string name="stamp_delete">삭제</string>
+    <string name="badge_gif_preview">GIF 미리보기 • %1$s</string>
+    <string name="unknown_date">날짜 알 수 없음</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">휴지통 대기열</string>
+    <string name="cd_sort_media">미디어 정렬</string>
+    <string name="cd_more_options">더보기</string>
+    <string name="cd_delete_item">항목 삭제</string>
+    <string name="cd_undo_swipe">마지막 스와이프 되돌리기</string>
+    <string name="cd_keep_item">항목 보관</string>
+    <string name="cd_play_full_video">전체 동영상 재생</string>
+    <string name="cd_inspect_fullscreen">전체 화면으로 보기</string>
+    <string name="cd_close">닫기</string>
+    <string name="cd_rescue_item">항목 복구</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← 왼쪽으로 밀어 즉시 삭제  •  오른쪽으로 밀어 보관 →</string>
+    <string name="hint_swipe_trash">← 왼쪽으로 밀어 휴지통으로  •  오른쪽으로 밀어 보관 →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">사진 및 동영상 불러오는 중…</string>
+    <string name="empty_all_photos">모든 사진을 확인했어요!</string>
+    <string name="empty_all_videos">모든 동영상을 확인했어요!</string>
+    <string name="empty_source_photos">%1$s 사진이 더 이상 없어요</string>
+    <string name="empty_source_videos">%1$s 동영상이 더 이상 없어요</string>
+    <string name="empty_trash_waiting">휴지통에 영구 삭제 대기 중인 항목이 %1$d개 있습니다.</string>
+    <string name="empty_all_reviewed">이 보기의 모든 항목을 확인했습니다.</string>
+    <string name="action_review_empty_trash">휴지통 확인 및 비우기 (%1$d)</string>
+    <string name="action_review_photos_remaining">사진 정리하기 (%1$d개 남음)</string>
+    <string name="action_review_videos_remaining">동영상 정리하기 (%1$d개 남음)</string>
+    <string name="action_view_all_photos">전체 사진 보기</string>
+    <string name="action_view_all_videos">전체 동영상 보기</string>
+    <string name="action_review_kept_again">보관한 항목 다시 보기 (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">사진과 동영상을 깔끔하게 정리하세요</string>
+    <string name="onboarding_subtitle">SwipeClean은 WhatsApp, Telegram, 갤러리의 사진과 동영상을 분리해 불러오며 왼쪽으로 밀어 삭제, 오른쪽으로 밀어 보관할 수 있습니다.</string>
+    <string name="onboarding_allow_button">사진 및 동영상 접근 허용</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">삭제 예정 항목</string>
+    <string name="trash_sheet_subtitle">%1$d개 항목 • %2$s 확보 예정</string>
+    <string name="trash_sheet_restore_all">모두 복구</string>
+    <string name="trash_sheet_rescue_hint">아래 항목을 탭하면 다시 정리 목록으로 돌아갑니다.</string>
+    <string name="trash_sheet_empty">휴지통이 비어 있습니다. 왼쪽으로 밀어 삭제할 항목을 담아보세요.</string>
+    <string name="trash_sheet_delete_one">1개 항목 삭제 (%1$s)</string>
+    <string name="trash_sheet_delete_many">%1$d개 항목 삭제 (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">휴지통의 모든 항목을 복구했습니다</string>
+    <string name="snackbar_delete_failed">%1$d개 파일을 삭제하지 못했습니다</string>
+    <string name="snackbar_delete_cancelled">삭제가 취소되었습니다</string>
+    <string name="snackbar_deleted_one">1개 삭제됨 • %1$s 확보</string>
+    <string name="snackbar_deleted_many">%1$d개 삭제됨 • %2$s 확보</string>
+    <string name="snackbar_instant_on">즉시 삭제 켜짐: 왼쪽으로 밀면 바로 삭제됩니다</string>
+    <string name="snackbar_instant_off">안전 휴지통 켜짐: 삭제 전에 확인할 수 있습니다</string>
+    <string name="snackbar_history_cleared">검토 기록이 초기화되어 모든 항목이 돌아왔습니다</string>
+</resources>

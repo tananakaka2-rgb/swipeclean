@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -48,6 +49,7 @@ import androidx.compose.ui.window.DialogProperties
 import coil.ImageLoader
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.swipeclean.app.R
 import com.swipeclean.app.model.PhotoItem
 import com.swipeclean.app.ui.components.AppIcons
 import com.swipeclean.app.ui.components.SourceBadge
@@ -170,7 +172,7 @@ fun FullScreenPhotoDialog(
                     IconButton(onClick = onDismiss) {
                         Icon(
                             imageVector = Icons.Rounded.Close,
-                            contentDescription = "Close",
+                            contentDescription = stringResource(R.string.cd_close),
                             tint = Color.White,
                             modifier = Modifier.size(22.dp)
                         )
@@ -196,8 +198,9 @@ fun FullScreenPhotoDialog(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 val videoMeta = if (photo.isVideo) " • ${photo.formattedDuration}" else ""
+                val unknownDateText = stringResource(R.string.unknown_date)
                 Text(
-                    text = "${formatPhotoDate(photo.dateAddedSec)} • ${photo.formattedSize}$videoMeta",
+                    text = "${formatPhotoDate(photo.dateAddedSec, unknownDateText)} • ${photo.formattedSize}$videoMeta",
                     color = TextSecondary,
                     fontSize = 12.sp
                 )

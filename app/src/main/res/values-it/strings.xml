@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">Foto</string>
+    <string name="media_type_videos">Video</string>
+    <string name="source_all">Tutto</string>
+    <string name="source_gallery">Galleria</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">Più recenti</string>
+    <string name="sort_oldest">Meno recenti</string>
+    <string name="sort_largest">Più pesanti</string>
+    <string name="sort_shuffle">Casuale</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">SUBITO</string>
+    <string name="session_freed">Liberati %1$s (%2$d eliminati)</string>
+    <string name="trash_label">Cestino</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">Eliminazione istantanea</string>
+    <string name="menu_instant_delete_desc">Elimina subito scorrendo a sinistra</string>
+    <string name="menu_instant_delete_requires_access">Richiede accesso a tutti i file</string>
+    <string name="menu_enable_all_files">Abilita accesso a tutti i file</string>
+    <string name="menu_refresh_media">Aggiorna contenuti</string>
+    <string name="menu_reset_history">Azzera cronologia</string>
+    <string name="menu_buy_coffee">☕ Offrimi un caffè</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">TIENI</string>
+    <string name="stamp_delete">ELIMINA</string>
+    <string name="badge_gif_preview">ANTEPRIMA GIF • %1$s</string>
+    <string name="unknown_date">Data sconosciuta</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">Coda cestino</string>
+    <string name="cd_sort_media">Ordina contenuti</string>
+    <string name="cd_more_options">Altre opzioni</string>
+    <string name="cd_delete_item">Elimina elemento</string>
+    <string name="cd_undo_swipe">Annulla l\'ultimo gesto</string>
+    <string name="cd_keep_item">Tieni elemento</string>
+    <string name="cd_play_full_video">Riproduci video completo</string>
+    <string name="cd_inspect_fullscreen">Visualizza a schermo intero</string>
+    <string name="cd_close">Chiudi</string>
+    <string name="cd_rescue_item">Recupera elemento</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← Sinistra per eliminare subito  •  Destra per tenere →</string>
+    <string name="hint_swipe_trash">← Sinistra nel cestino  •  Destra per tenere →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">Scansione di foto e video…</string>
+    <string name="empty_all_photos">Tutte le foto controllate!</string>
+    <string name="empty_all_videos">Tutti i video controllati!</string>
+    <string name="empty_source_photos">Nessun\'altra foto da %1$s</string>
+    <string name="empty_source_videos">Nessun altro video da %1$s</string>
+    <string name="empty_trash_waiting">Hai %1$d elemento/i nel Cestino pronti per essere eliminati.</string>
+    <string name="empty_all_reviewed">Tutti gli elementi in questa vista sono stati controllati.</string>
+    <string name="action_review_empty_trash">Controlla e svuota cestino (%1$d)</string>
+    <string name="action_review_photos_remaining">Controlla foto (%1$d rimaste)</string>
+    <string name="action_review_videos_remaining">Controlla video (%1$d rimasti)</string>
+    <string name="action_view_all_photos">Mostra tutte le foto</string>
+    <string name="action_view_all_videos">Mostra tutti i video</string>
+    <string name="action_review_kept_again">Ricontrolla elementi tenuti (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">Pulisci le tue foto e i tuoi video</string>
+    <string name="onboarding_subtitle">SwipeClean carica foto e video da WhatsApp, Telegram e dalla Galleria: scorri a sinistra per eliminare e a destra per tenere, senza mescolarli.</string>
+    <string name="onboarding_allow_button">Consenti accesso a foto e video</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">Pronti per l\'eliminazione</string>
+    <string name="trash_sheet_subtitle">%1$d elementi • %2$s da liberare</string>
+    <string name="trash_sheet_restore_all">Ripristina tutto</string>
+    <string name="trash_sheet_rescue_hint">Tocca un elemento qui sotto per rimetterlo nel mazzo.</string>
+    <string name="trash_sheet_empty">Il cestino è vuoto. Scorri a sinistra per aggiungere elementi.</string>
+    <string name="trash_sheet_delete_one">Elimina 1 elemento (%1$s)</string>
+    <string name="trash_sheet_delete_many">Elimina %1$d elementi (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">Tutti gli elementi ripristinati dal Cestino</string>
+    <string name="snackbar_delete_failed">Impossibile eliminare %1$d file</string>
+    <string name="snackbar_delete_cancelled">Eliminazione annullata</string>
+    <string name="snackbar_deleted_one">1 elemento eliminato • Liberati %1$s</string>
+    <string name="snackbar_deleted_many">%1$d elementi eliminati • Liberati %2$s</string>
+    <string name="snackbar_instant_on">Eliminazione istantanea ATTIVA: sinistra elimina subito</string>
+    <string name="snackbar_instant_off">Cestino sicuro ATTIVO: controlla prima di eliminare</string>
+    <string name="snackbar_history_cleared">Cronologia azzerata — tutti gli elementi sono tornati</string>
+</resources>

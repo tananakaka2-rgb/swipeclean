@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">Fotos</string>
+    <string name="media_type_videos">Videos</string>
+    <string name="source_all">Alle</string>
+    <string name="source_gallery">Galerie</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">Neueste zuerst</string>
+    <string name="sort_oldest">Älteste zuerst</string>
+    <string name="sort_largest">Größte zuerst</string>
+    <string name="sort_shuffle">Zufällig</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">SOFORT</string>
+    <string name="session_freed">%1$s freigegeben (%2$d gelöscht)</string>
+    <string name="trash_label">Papierkorb</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">Sofort löschen</string>
+    <string name="menu_instant_delete_desc">Beim Wischen nach links sofort löschen</string>
+    <string name="menu_instant_delete_requires_access">Erfordert Zugriff auf alle Dateien</string>
+    <string name="menu_enable_all_files">Zugriff auf alle Dateien aktivieren</string>
+    <string name="menu_refresh_media">Medien aktualisieren</string>
+    <string name="menu_reset_history">Verlauf zurücksetzen</string>
+    <string name="menu_buy_coffee">☕ Spendier mir einen Kaffee</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">BEHALTEN</string>
+    <string name="stamp_delete">LÖSCHEN</string>
+    <string name="badge_gif_preview">GIF-VORSCHAU • %1$s</string>
+    <string name="unknown_date">Unbekanntes Datum</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">Papierkorb-Warteschlange</string>
+    <string name="cd_sort_media">Medien sortieren</string>
+    <string name="cd_more_options">Weitere Optionen</string>
+    <string name="cd_delete_item">Element löschen</string>
+    <string name="cd_undo_swipe">Letzten Wisch rückgängig</string>
+    <string name="cd_keep_item">Element behalten</string>
+    <string name="cd_play_full_video">Ganzes Video abspielen</string>
+    <string name="cd_inspect_fullscreen">Vollbildansicht</string>
+    <string name="cd_close">Schließen</string>
+    <string name="cd_rescue_item">Element wiederherstellen</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← Links sofort löschen  •  Rechts behalten →</string>
+    <string name="hint_swipe_trash">← Links in Papierkorb  •  Rechts behalten →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">Fotos &amp; Videos werden gescannt…</string>
+    <string name="empty_all_photos">Alle Fotos erledigt!</string>
+    <string name="empty_all_videos">Alle Videos erledigt!</string>
+    <string name="empty_source_photos">Keine weiteren %1$s-Fotos</string>
+    <string name="empty_source_videos">Keine weiteren %1$s-Videos</string>
+    <string name="empty_trash_waiting">Du hast %1$d Element(e) im Papierkorb bereit zum endgültigen Löschen.</string>
+    <string name="empty_all_reviewed">Alle Elemente dieser Ansicht wurden geprüft.</string>
+    <string name="action_review_empty_trash">Papierkorb prüfen &amp; leeren (%1$d)</string>
+    <string name="action_review_photos_remaining">Fotos prüfen (%1$d übrig)</string>
+    <string name="action_review_videos_remaining">Videos prüfen (%1$d übrig)</string>
+    <string name="action_view_all_photos">Alle Fotos anzeigen</string>
+    <string name="action_view_all_videos">Alle Videos anzeigen</string>
+    <string name="action_review_kept_again">Behaltene erneut prüfen (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">Räume deine Fotos &amp; Videos auf</string>
+    <string name="onboarding_subtitle">SwipeClean lädt Bilder und Videos aus WhatsApp, Telegram und deiner Galerie — wische nach links zum Löschen und nach rechts zum Behalten, sauber getrennt.</string>
+    <string name="onboarding_allow_button">Zugriff auf Fotos &amp; Videos erlauben</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">Bereit zum Löschen</string>
+    <string name="trash_sheet_subtitle">%1$d Elemente • %2$s werden frei</string>
+    <string name="trash_sheet_restore_all">Alle wiederherstellen</string>
+    <string name="trash_sheet_rescue_hint">Tippe auf ein Element, um es zurück in den Stapel zu legen.</string>
+    <string name="trash_sheet_empty">Papierkorb ist leer. Wische nach links, um Elemente vorzumerken.</string>
+    <string name="trash_sheet_delete_one">1 Element löschen (%1$s)</string>
+    <string name="trash_sheet_delete_many">%1$d Elemente löschen (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">Alle Elemente aus dem Papierkorb wiederhergestellt</string>
+    <string name="snackbar_delete_failed">%1$d Datei(en) konnten nicht gelöscht werden</string>
+    <string name="snackbar_delete_cancelled">Löschen abgebrochen</string>
+    <string name="snackbar_deleted_one">1 Element gelöscht • %1$s freigegeben</string>
+    <string name="snackbar_deleted_many">%1$d Elemente gelöscht • %2$s freigegeben</string>
+    <string name="snackbar_instant_on">Sofort löschen AN: Links-Wisch löscht unmittelbar</string>
+    <string name="snackbar_instant_off">Sicherer Papierkorb AN: vor dem Löschen prüfen</string>
+    <string name="snackbar_history_cleared">Verlauf gelöscht — alle Elemente sind wieder im Stapel</string>
+</resources>

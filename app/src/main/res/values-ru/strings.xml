@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">Фото</string>
+    <string name="media_type_videos">Видео</string>
+    <string name="source_all">Все</string>
+    <string name="source_gallery">Галерея</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">Сначала новые</string>
+    <string name="sort_oldest">Сначала старые</string>
+    <string name="sort_largest">Сначала большие</string>
+    <string name="sort_shuffle">Случайно</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">СРАЗУ</string>
+    <string name="session_freed">Освобождено %1$s (удалено: %2$d)</string>
+    <string name="trash_label">Корзина</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">Мгновенное удаление</string>
+    <string name="menu_instant_delete_desc">Удалять сразу при свайпе влево</string>
+    <string name="menu_instant_delete_requires_access">Нужен доступ ко всем файлам</string>
+    <string name="menu_enable_all_files">Включить доступ ко всем файлам</string>
+    <string name="menu_refresh_media">Обновить медиа</string>
+    <string name="menu_reset_history">Сбросить историю просмотра</string>
+    <string name="menu_buy_coffee">☕ Угостить кофе</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">ОСТАВИТЬ</string>
+    <string name="stamp_delete">УДАЛИТЬ</string>
+    <string name="badge_gif_preview">GIF-ПРЕВЬЮ • %1$s</string>
+    <string name="unknown_date">Дата неизвестна</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">Очередь корзины</string>
+    <string name="cd_sort_media">Сортировка медиа</string>
+    <string name="cd_more_options">Ещё</string>
+    <string name="cd_delete_item">Удалить элемент</string>
+    <string name="cd_undo_swipe">Отменить последний свайп</string>
+    <string name="cd_keep_item">Оставить элемент</string>
+    <string name="cd_play_full_video">Воспроизвести видео</string>
+    <string name="cd_inspect_fullscreen">На весь экран</string>
+    <string name="cd_close">Закрыть</string>
+    <string name="cd_rescue_item">Восстановить элемент</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← Влево — удалить сразу  •  Вправо — оставить →</string>
+    <string name="hint_swipe_trash">← Влево — в корзину  •  Вправо — оставить →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">Сканирование фото и видео…</string>
+    <string name="empty_all_photos">Все фото проверены!</string>
+    <string name="empty_all_videos">Все видео проверены!</string>
+    <string name="empty_source_photos">Больше нет фото из %1$s</string>
+    <string name="empty_source_videos">Больше нет видео из %1$s</string>
+    <string name="empty_trash_waiting">В корзине %1$d файл(ов), готовых к удалению.</string>
+    <string name="empty_all_reviewed">Все элементы в этом разделе уже просмотрены.</string>
+    <string name="action_review_empty_trash">Проверить и очистить корзину (%1$d)</string>
+    <string name="action_review_photos_remaining">Проверить фото (осталось: %1$d)</string>
+    <string name="action_review_videos_remaining">Проверить видео (осталось: %1$d)</string>
+    <string name="action_view_all_photos">Показать все фото</string>
+    <string name="action_view_all_videos">Показать все видео</string>
+    <string name="action_review_kept_again">Просмотреть оставленные снова (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">Очистите фото и видео</string>
+    <string name="onboarding_subtitle">SwipeClean загружает фото и видео из WhatsApp, Telegram и Галереи раздельно: свайпайте влево, чтобы удалить, и вправо, чтобы оставить.</string>
+    <string name="onboarding_allow_button">Разрешить доступ к фото и видео</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">Готово к удалению</string>
+    <string name="trash_sheet_subtitle">Файлов: %1$d • освободится %2$s</string>
+    <string name="trash_sheet_restore_all">Восстановить всё</string>
+    <string name="trash_sheet_rescue_hint">Нажмите на элемент, чтобы вернуть его обратно.</string>
+    <string name="trash_sheet_empty">Корзина пуста. Свайпайте влево, чтобы добавить файлы.</string>
+    <string name="trash_sheet_delete_one">Удалить 1 файл (%1$s)</string>
+    <string name="trash_sheet_delete_many">Удалить %1$d файлов (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">Все файлы из корзины восстановлены</string>
+    <string name="snackbar_delete_failed">Не удалось удалить файлов: %1$d</string>
+    <string name="snackbar_delete_cancelled">Удаление отменено</string>
+    <string name="snackbar_deleted_one">Удалён 1 файл • Освобождено %1$s</string>
+    <string name="snackbar_deleted_many">Удалено %1$d файлов • Освобождено %2$s</string>
+    <string name="snackbar_instant_on">Мгновенное удаление ВКЛ: свайп влево удаляет сразу</string>
+    <string name="snackbar_instant_off">Безопасная корзина ВКЛ: проверка перед удалением</string>
+    <string name="snackbar_history_cleared">История очищена — все файлы снова в списке</string>
+</resources>

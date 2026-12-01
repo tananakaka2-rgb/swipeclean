@@ -1,4 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">SwipeClean</string>
+    <string name="app_name" translatable="false">SwipeClean</string>
+    <string name="source_whatsapp" translatable="false">WhatsApp</string>
+    <string name="source_telegram" translatable="false">Telegram</string>
+
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">Photos</string>
+    <string name="media_type_videos">Videos</string>
+    <string name="source_all">All</string>
+    <string name="source_gallery">Gallery</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">Newest First</string>
+    <string name="sort_oldest">Oldest First</string>
+    <string name="sort_largest">Largest First</string>
+    <string name="sort_shuffle">Shuffle</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">INSTANT</string>
+    <string name="session_freed">Freed %1$s (%2$d deleted)</string>
+    <string name="trash_label">Trash</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">Instant Delete</string>
+    <string name="menu_instant_delete_desc">Delete immediately on left swipe</string>
+    <string name="menu_instant_delete_requires_access">Requires All Files Access</string>
+    <string name="menu_enable_all_files">Enable All Files Access</string>
+    <string name="menu_refresh_media">Refresh Media</string>
+    <string name="menu_reset_history">Reset Reviewed History</string>
+    <string name="menu_buy_coffee">☕ Buy me a coffee</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">KEEP</string>
+    <string name="stamp_delete">DELETE</string>
+    <string name="badge_gif_preview">GIF PREVIEW • %1$s</string>
+    <string name="unknown_date">Unknown date</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">Trash queue</string>
+    <string name="cd_sort_media">Sort media</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_delete_item">Delete item</string>
+    <string name="cd_undo_swipe">Undo last swipe</string>
+    <string name="cd_keep_item">Keep item</string>
+    <string name="cd_play_full_video">Play full video</string>
+    <string name="cd_inspect_fullscreen">Inspect full screen</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_rescue_item">Rescue item</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← Swipe left to delete instantly  •  Swipe right to keep →</string>
+    <string name="hint_swipe_trash">← Swipe left to trash  •  Swipe right to keep →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">Scanning Photos &amp; Videos…</string>
+    <string name="empty_all_photos">All Photos caught up!</string>
+    <string name="empty_all_videos">All Videos caught up!</string>
+    <string name="empty_source_photos">No more %1$s Photos</string>
+    <string name="empty_source_videos">No more %1$s Videos</string>
+    <string name="empty_trash_waiting">You have %1$d item(s) in Trash ready to be permanently deleted.</string>
+    <string name="empty_all_reviewed">Every item in this view has been reviewed.</string>
+    <string name="action_review_empty_trash">Review &amp; Empty Trash (%1$d)</string>
+    <string name="action_review_photos_remaining">Review Photos (%1$d remaining)</string>
+    <string name="action_review_videos_remaining">Review Videos (%1$d remaining)</string>
+    <string name="action_view_all_photos">View All Photos</string>
+    <string name="action_view_all_videos">View All Videos</string>
+    <string name="action_review_kept_again">Review Kept Items Again (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">Clean up your photos &amp; videos</string>
+    <string name="onboarding_subtitle">SwipeClean loads pictures and videos from WhatsApp, Telegram, and your Gallery so you can swipe left to delete and right to keep without mixing them up.</string>
+    <string name="onboarding_allow_button">Allow Photos &amp; Videos Access</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">Ready to Delete</string>
+    <string name="trash_sheet_subtitle">%1$d items • %2$s to free</string>
+    <string name="trash_sheet_restore_all">Restore All</string>
+    <string name="trash_sheet_rescue_hint">Tap any item below to rescue it back to the deck.</string>
+    <string name="trash_sheet_empty">Trash is empty. Swipe left to stage items for deletion.</string>
+    <string name="trash_sheet_delete_one">Delete 1 Item (%1$s)</string>
+    <string name="trash_sheet_delete_many">Delete %1$d Items (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">Restored all items from Trash</string>
+    <string name="snackbar_delete_failed">Could not delete %1$d file(s)</string>
+    <string name="snackbar_delete_cancelled">Deletion cancelled</string>
+    <string name="snackbar_deleted_one">Deleted 1 item • Freed %1$s</string>
+    <string name="snackbar_deleted_many">Deleted %1$d items • Freed %2$s</string>
+    <string name="snackbar_instant_on">Instant Delete ON: left swipe deletes immediately</string>
+    <string name="snackbar_instant_off">Safe Trash Queue ON: review before deleting</string>
+    <string name="snackbar_history_cleared">Reviewed history cleared — all items are back in the deck</string>
 </resources>

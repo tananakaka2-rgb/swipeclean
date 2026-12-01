@@ -1,25 +1,27 @@
 package com.swipeclean.app.model
 
 import android.net.Uri
+import androidx.annotation.StringRes
+import com.swipeclean.app.R
 import java.util.Locale
 
-enum class MediaFilterType(val label: String) {
-    PHOTOS("Photos"),
-    VIDEOS("Videos")
+enum class MediaFilterType(@StringRes val labelRes: Int) {
+    PHOTOS(R.string.media_type_photos),
+    VIDEOS(R.string.media_type_videos)
 }
 
-enum class PhotoSource(val label: String) {
-    ALL("All"),
-    WHATSAPP("WhatsApp"),
-    TELEGRAM("Telegram"),
-    GALLERY("Gallery")
+enum class PhotoSource(@StringRes val labelRes: Int) {
+    ALL(R.string.source_all),
+    WHATSAPP(R.string.source_whatsapp),
+    TELEGRAM(R.string.source_telegram),
+    GALLERY(R.string.source_gallery)
 }
 
-enum class SortOrder(val label: String) {
-    NEWEST("Newest First"),
-    OLDEST("Oldest First"),
-    LARGEST("Largest First"),
-    SHUFFLE("Shuffle")
+enum class SortOrder(@StringRes val labelRes: Int) {
+    NEWEST(R.string.sort_newest),
+    OLDEST(R.string.sort_oldest),
+    LARGEST(R.string.sort_largest),
+    SHUFFLE(R.string.sort_shuffle)
 }
 
 data class PhotoItem(

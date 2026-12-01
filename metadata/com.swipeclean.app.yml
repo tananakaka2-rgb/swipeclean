@@ -5,25 +5,27 @@ SourceCode: https://github.com/tananakaka2-rgb/swipeclean
 IssueTracker: https://github.com/tananakaka2-rgb/swipeclean/issues
 
 AutoName: SwipeClean
-Summary: Clean unwanted photos from WhatsApp, Telegram, and Gallery with swipe gestures
+Summary: Clean unwanted photos and videos from WhatsApp, Telegram, and Gallery with swipe gestures
 Description: |-
-  SwipeClean is a lightweight on-device photo cleaner designed to quickly review
-  and clean photos from WhatsApp, Telegram, and your device Gallery.
+  SwipeClean is a lightweight on-device photo and video cleaner designed to quickly
+  review and clean media from WhatsApp, Telegram, and your device Gallery.
 
-  Swipe left to move photos to the trash queue, swipe right to keep.
-  Tap any photo to zoom and inspect full metadata. 100% private and on-device.
+  Photos and videos stay in separate decks. Swipe left to move items to the trash
+  queue, swipe right to keep. Video cards play an animated 5-frame scene preview,
+  and tapping opens a full-screen viewer/player. Available in 14 languages.
+  100% private and on-device.
 
 RepoType: git
 Repo: https://github.com/tananakaka2-rgb/swipeclean.git
 
 Builds:
-  - versionName: '1.0'
-    versionCode: 1
-    commit: v1.0.0
+  - versionName: '1.3.0'
+    versionCode: 4
+    commit: v1.3.0
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: '1.0'
-CurrentVersionCode: 1
+CurrentVersion: '1.3.0'
+CurrentVersionCode: 4

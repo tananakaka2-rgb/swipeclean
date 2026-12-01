@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">Fotoğraflar</string>
+    <string name="media_type_videos">Videolar</string>
+    <string name="source_all">Tümü</string>
+    <string name="source_gallery">Galeri</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">En yeniler</string>
+    <string name="sort_oldest">En eskiler</string>
+    <string name="sort_largest">En büyükler</string>
+    <string name="sort_shuffle">Karışık</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">ANINDA</string>
+    <string name="session_freed">%1$s açıldı (%2$d silindi)</string>
+    <string name="trash_label">Çöp</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">Anında Silme</string>
+    <string name="menu_instant_delete_desc">Sola kaydırınca hemen sil</string>
+    <string name="menu_instant_delete_requires_access">Tüm dosyalara erişim gerekir</string>
+    <string name="menu_enable_all_files">Tüm dosyalara erişimi aç</string>
+    <string name="menu_refresh_media">Medyayı yenile</string>
+    <string name="menu_reset_history">İnceleme geçmişini sıfırla</string>
+    <string name="menu_buy_coffee">☕ Bana bir kahve ısmarla</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">TUT</string>
+    <string name="stamp_delete">SİL</string>
+    <string name="badge_gif_preview">GIF ÖNİZLEME • %1$s</string>
+    <string name="unknown_date">Bilinmeyen tarih</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">Çöp kutusu kuyruğu</string>
+    <string name="cd_sort_media">Medyayı sırala</string>
+    <string name="cd_more_options">Diğer seçenekler</string>
+    <string name="cd_delete_item">Öğeyi sil</string>
+    <string name="cd_undo_swipe">Son kaydırmayı geri al</string>
+    <string name="cd_keep_item">Öğeyi tut</string>
+    <string name="cd_play_full_video">Tam videoyu oynat</string>
+    <string name="cd_inspect_fullscreen">Tam ekran incele</string>
+    <string name="cd_close">Kapat</string>
+    <string name="cd_rescue_item">Öğeyi kurtar</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← Anında silmek için sola  •  Tutmak için sağa kaydır →</string>
+    <string name="hint_swipe_trash">← Çöpe atmak için sola  •  Tutmak için sağa kaydır →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">Fotoğraf ve videolar taranıyor…</string>
+    <string name="empty_all_photos">Tüm fotoğraflar incelendi!</string>
+    <string name="empty_all_videos">Tüm videolar incelendi!</string>
+    <string name="empty_source_photos">Başka %1$s fotoğrafı yok</string>
+    <string name="empty_source_videos">Başka %1$s videosu yok</string>
+    <string name="empty_trash_waiting">Çöp kutusunda kalıcı olarak silinmeyi bekleyen %1$d öğe var.</string>
+    <string name="empty_all_reviewed">Bu görünümdeki tüm öğeler incelendi.</string>
+    <string name="action_review_empty_trash">Çöpü incele ve boşalt (%1$d)</string>
+    <string name="action_review_photos_remaining">Fotoğrafları incele (%1$d kaldı)</string>
+    <string name="action_review_videos_remaining">Videoları incele (%1$d kaldı)</string>
+    <string name="action_view_all_photos">Tüm fotoğrafları gör</string>
+    <string name="action_view_all_videos">Tüm videoları gör</string>
+    <string name="action_review_kept_again">Tutulanları tekrar incele (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">Fotoğraf ve videolarını temizle</string>
+    <string name="onboarding_subtitle">SwipeClean, WhatsApp, Telegram ve Galeri\'deki fotoğraf ve videoları ayrı ayrı gösterir; silmek için sola, tutmak için sağa kaydırın.</string>
+    <string name="onboarding_allow_button">Fotoğraf ve video erişimine izin ver</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">Silinmeye Hazır</string>
+    <string name="trash_sheet_subtitle">%1$d öğe • %2$s açılacak</string>
+    <string name="trash_sheet_restore_all">Tümünü kurtar</string>
+    <string name="trash_sheet_rescue_hint">Geri almak için aşağıdaki herhangi bir öğeye dokunun.</string>
+    <string name="trash_sheet_empty">Çöp kutusu boş. Öğe eklemek için sola kaydırın.</string>
+    <string name="trash_sheet_delete_one">1 öğeyi sil (%1$s)</string>
+    <string name="trash_sheet_delete_many">%1$d öğeyi sil (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">Çöp kutusundaki tüm öğeler geri yüklendi</string>
+    <string name="snackbar_delete_failed">%1$d dosya silinemedi</string>
+    <string name="snackbar_delete_cancelled">Silme iptal edildi</string>
+    <string name="snackbar_deleted_one">1 öğe silindi • %1$s açıldı</string>
+    <string name="snackbar_deleted_many">%1$d öğe silindi • %2$s açıldı</string>
+    <string name="snackbar_instant_on">Anında Silme AÇIK: sola kaydırma hemen siler</string>
+    <string name="snackbar_instant_off">Güvenli Çöp AÇIK: silmeden önce inceleyin</string>
+    <string name="snackbar_history_cleared">Geçmiş sıfırlandı — tüm öğeler geri döndü</string>
+</resources>

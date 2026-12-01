@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Media Types & Sources -->
+    <string name="media_type_photos">照片</string>
+    <string name="media_type_videos">视频</string>
+    <string name="source_all">全部</string>
+    <string name="source_gallery">相册</string>
+
+    <!-- Sort Orders -->
+    <string name="sort_newest">最新优先</string>
+    <string name="sort_oldest">最早优先</string>
+    <string name="sort_largest">体积最大</string>
+    <string name="sort_shuffle">随机排序</string>
+
+    <!-- Top Bar & Badges -->
+    <string name="badge_instant">即删</string>
+    <string name="session_freed">已释放 %1$s（已删 %2$d 项）</string>
+    <string name="trash_label">回收站</string>
+    <string name="trash_count_size">%1$d • %2$s</string>
+
+    <!-- Menu Items -->
+    <string name="menu_instant_delete">立即删除</string>
+    <string name="menu_instant_delete_desc">左滑时直接删除文件</string>
+    <string name="menu_instant_delete_requires_access">需要所有文件访问权限</string>
+    <string name="menu_enable_all_files">启用所有文件访问权限</string>
+    <string name="menu_refresh_media">刷新媒体</string>
+    <string name="menu_reset_history">重置已审核记录</string>
+    <string name="menu_buy_coffee">☕ 请我喝杯咖啡</string>
+
+    <!-- Swipe Card & Stamps -->
+    <string name="stamp_keep">保留</string>
+    <string name="stamp_delete">删除</string>
+    <string name="badge_gif_preview">动态预览 • %1$s</string>
+    <string name="unknown_date">未知日期</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_trash_queue">回收站队列</string>
+    <string name="cd_sort_media">排序媒体</string>
+    <string name="cd_more_options">更多选项</string>
+    <string name="cd_delete_item">删除项目</string>
+    <string name="cd_undo_swipe">撤销上次滑动</string>
+    <string name="cd_keep_item">保留项目</string>
+    <string name="cd_play_full_video">播放完整视频</string>
+    <string name="cd_inspect_fullscreen">全屏查看</string>
+    <string name="cd_close">关闭</string>
+    <string name="cd_rescue_item">恢复项目</string>
+
+    <!-- Bottom Action Dock & Hints -->
+    <string name="hint_swipe_instant">← 左滑立即删除  •  右滑保留 →</string>
+    <string name="hint_swipe_trash">← 左滑移至回收站  •  右滑保留 →</string>
+
+    <!-- Loading & Empty States -->
+    <string name="loading_scanning">正在扫描照片和视频…</string>
+    <string name="empty_all_photos">所有照片已整理完毕！</string>
+    <string name="empty_all_videos">所有视频已整理完毕！</string>
+    <string name="empty_source_photos">没有更多 %1$s 照片</string>
+    <string name="empty_source_videos">没有更多 %1$s 视频</string>
+    <string name="empty_trash_waiting">回收站中有 %1$d 项等待永久删除。</string>
+    <string name="empty_all_reviewed">当前视图中的所有项目均已整理完毕。</string>
+    <string name="action_review_empty_trash">查看并清空回收站 (%1$d)</string>
+    <string name="action_review_photos_remaining">整理照片（剩余 %1$d 项）</string>
+    <string name="action_review_videos_remaining">整理视频（剩余 %1$d 项）</string>
+    <string name="action_view_all_photos">查看全部照片</string>
+    <string name="action_view_all_videos">查看全部视频</string>
+    <string name="action_review_kept_again">重新整理已保留项目 (%1$d)</string>
+
+    <!-- Permission Onboarding -->
+    <string name="onboarding_title">轻松清理照片和视频</string>
+    <string name="onboarding_subtitle">SwipeClean 分别加载来自 WhatsApp、Telegram 和相册的照片与视频，左滑删除、右滑保留，互不混淆。</string>
+    <string name="onboarding_allow_button">允许访问照片和视频</string>
+
+    <!-- Trash Review Sheet -->
+    <string name="trash_sheet_title">待删除项目</string>
+    <string name="trash_sheet_subtitle">%1$d 项 • 可释放 %2$s</string>
+    <string name="trash_sheet_restore_all">全部恢复</string>
+    <string name="trash_sheet_rescue_hint">点击下方任意项目即可放回整理列表。</string>
+    <string name="trash_sheet_empty">回收站为空。向左滑动即可将项目加入待删列表。</string>
+    <string name="trash_sheet_delete_one">删除 1 项 (%1$s)</string>
+    <string name="trash_sheet_delete_many">删除 %1$d 项 (%2$s)</string>
+
+    <!-- Snackbar Messages -->
+    <string name="snackbar_restored_all">已恢复回收站中的所有项目</string>
+    <string name="snackbar_delete_failed">无法删除 %1$d 个文件</string>
+    <string name="snackbar_delete_cancelled">已取消删除</string>
+    <string name="snackbar_deleted_one">已删除 1 项 • 释放 %1$s</string>
+    <string name="snackbar_deleted_many">已删除 %1$d 项 • 释放 %2$s</string>
+    <string name="snackbar_instant_on">立即删除已开启：左滑将直接删除</string>
+    <string name="snackbar_instant_off">安全回收站已开启：删除前可再次确认</string>
+    <string name="snackbar_history_cleared">已重置审核记录，所有项目已重新加入列表</string>
+</resources>
